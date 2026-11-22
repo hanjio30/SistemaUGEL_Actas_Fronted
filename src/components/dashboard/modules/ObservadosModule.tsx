@@ -201,7 +201,7 @@ export default function ObservadosModule() {
       }
 
       showNotification(
-        `✅ Notificaciones enviadas para ${proximosVencer.length} expediente(s) próximo(s) a vencer`,
+        `Notificaciones enviadas para ${proximosVencer.length} expediente(s) próximo(s) a vencer`,
         'success'
       );
     } catch (err) {
