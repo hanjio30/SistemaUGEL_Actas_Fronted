@@ -222,7 +222,7 @@ export default function RecepcionModule() {
         if (existente && existente.length > 0) {
           // Ya existe un solicitante con ese DNI/código
           const solicitanteExistente = existente[0];
-          setError(`⚠️ Este ${tipoSolicitante === 'Natural' ? 'DNI' : 'código modular'} ya está registrado a nombre de: "${solicitanteExistente.nombre_solicitante}". Use el botón Buscar para cargarlo.`);
+          setError(`Este ${tipoSolicitante === 'Natural' ? 'DNI' : 'código modular'} ya está registrado a nombre de: "${solicitanteExistente.nombre_solicitante}". Use el botón Buscar para cargarlo.`);
           setTimeout(() => setError(''), 6000);
           setLoading(false);
           return;
@@ -535,7 +535,7 @@ const expediente = await expedienteResponse.json();
                     <button
                       onClick={abrirModalNuevo}
                       disabled={loading}
-                      style={{ padding: '11px 18px', backgroundColor: '#10b981', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)' }}
+                      style={{ padding: '11px 18px', backgroundColor: '#254e8d', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)' }}
                       onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#083f8f')}
                       onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#254e8d')}
                     >
@@ -812,7 +812,6 @@ const expediente = await expedienteResponse.json();
           <div style={{ backgroundColor: '#ffffff', borderRadius: '16px', padding: '32px', maxWidth: '520px', width: '90%', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.2), 0 10px 10px -5px rgba(0,0,0,0.1)', border: '1px solid #e2e8f0' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
               <div style={{ backgroundColor: '#f0f7ff', borderRadius: '10px', padding: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <span style={{ fontSize: '28px' }}>➕</span>
               </div>
               <div>
                 <h2 style={{ fontSize: '20px', fontWeight: '700', color: '#083f8f', margin: '0', letterSpacing: '-0.3px' }}>
@@ -895,9 +894,9 @@ const expediente = await expedienteResponse.json();
               <button
                 onClick={guardarNuevoSolicitante}
                 disabled={loading}
-                style={{ padding: '12px 28px', background: loading ? '#9ca3af' : 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '700', transition: 'all 0.2s', boxShadow: loading ? 'none' : '0 4px 6px rgba(16, 185, 129, 0.3)' }}
+                style={{ padding: '12px 28px', background: loading ? '#9ca3af' : 'linear-gradient(135deg, #254e8d 0%, #083f8f 100%)', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '700', transition: 'all 0.2s', boxShadow: loading ? 'none' : '0 4px 6px rgba(16, 185, 129, 0.3)' }}
               >
-                {loading ? '⏳ Guardando...' : '✓ Guardar'}
+                {loading ? '⏳ Guardando...' : 'Guardar'}
               </button>
             </div>
           </div>
