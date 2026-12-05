@@ -490,7 +490,6 @@ export default function ObservadosModule() {
             textAlign: 'center', 
             color: '#6b7280' 
           }}>
-            <div style={{ fontSize: '64px', marginBottom: '15px' }}>✅</div>
             <div style={{ 
               fontSize: '20px', 
               fontWeight: 'bold',
