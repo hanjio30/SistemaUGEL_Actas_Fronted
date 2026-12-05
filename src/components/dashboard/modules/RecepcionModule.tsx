@@ -437,15 +437,12 @@ const expediente = await expedienteResponse.json();
       {/* Header Mejorado */}
       <div style={{ background: 'linear-gradient(135deg, #083f8f 0%, #0ea5d7 100%)', borderRadius: '12px', padding: '28px 32px', marginBottom: '24px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          <div style={{ backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: '12px', padding: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <span style={{ fontSize: '32px' }}>📥</span>
-          </div>
           <div>
             <h1 style={{ fontSize: '26px', fontWeight: '700', color: '#ffffff', margin: '0', letterSpacing: '-0.5px' }}>
-              NUEVO EXPEDIENTE - RECEPCIÓN
+              NUEVO INGRESO DE EXPEDIENTE
             </h1>
             <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.85)', margin: '4px 0 0 0', fontWeight: '400' }}>
-              Sistema de Gestión de Expedientes - UGEL Santa
+              Solicitudes y oficios dirigidos a la UGEL Santa
             </p>
           </div>
         </div>
@@ -500,7 +497,6 @@ const expediente = await expedienteResponse.json();
         {/* Datos del Solicitante */}
         <div style={{ marginBottom: '32px', backgroundColor: '#f8fafc', padding: '24px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
-            <span style={{ fontSize: '18px' }}>👤</span>
             <h3 style={{ fontSize: '16px', fontWeight: '700', color: '#083f8f', margin: '0', letterSpacing: '0.2px' }}>
               DATOS DEL SOLICITANTE
             </h3>
@@ -534,16 +530,16 @@ const expediente = await expedienteResponse.json();
                       onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#0c93c1')}
                       onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#0ea5d7')}
                     >
-                      {loading ? '⏳' : '🔍 Buscar'}
+                      {loading ? '⏳' : 'Buscar'}
                     </button>
                     <button
                       onClick={abrirModalNuevo}
                       disabled={loading}
                       style={{ padding: '11px 18px', backgroundColor: '#10b981', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)' }}
-                      onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#059669')}
-                      onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#10b981')}
+                      onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#083f8f')}
+                      onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#254e8d')}
                     >
-                      ➕ Nuevo
+                      Nuevo
                     </button>
                   </div>
                 </div>
@@ -665,7 +661,6 @@ const expediente = await expedienteResponse.json();
         {/* Datos del Documento */}
         <div style={{ marginBottom: '32px', backgroundColor: '#f8fafc', padding: '24px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
-            <span style={{ fontSize: '18px' }}>📄</span>
             <h3 style={{ fontSize: '16px', fontWeight: '700', color: '#083f8f', margin: '0', letterSpacing: '0.2px' }}>
               DATOS DEL DOCUMENTO
             </h3>
@@ -739,7 +734,6 @@ const expediente = await expedienteResponse.json();
         {/* Datos de Recepción */}
         <div style={{ marginBottom: '32px', backgroundColor: '#f8fafc', padding: '24px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
-            <span style={{ fontSize: '18px' }}>✍️</span>
             <h3 style={{ fontSize: '16px', fontWeight: '700', color: '#083f8f', margin: '0', letterSpacing: '0.2px' }}>
               RECEPCIÓN
             </h3>
@@ -799,16 +793,15 @@ const expediente = await expedienteResponse.json();
             onMouseOver={(e) => e.target.style.backgroundColor = '#475569'}
             onMouseOut={(e) => e.target.style.backgroundColor = '#64748b'}
           >
-            🗑️ Cancelar
+            Cancelar
           </button>
           <button
             onClick={registrarExpediente}
             disabled={loading}
-            style={{ padding: '13px 32px', background: loading ? '#9ca3af' : 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff', border: 'none', borderRadius: '10px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '15px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '10px', transition: 'all 0.2s', boxShadow: loading ? 'none' : '0 4px 6px rgba(16, 185, 129, 0.3)', letterSpacing: '0.3px' }}
+            style={{ padding: '13px 32px', background: loading ? '#9ca3af' : 'linear-gradient(135deg, #254e8d 0%, #083f8f 100%)', color: '#ffffff', border: 'none', borderRadius: '10px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '15px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '10px', transition: 'all 0.2s', boxShadow: loading ? 'none' : '0 4px 6px rgba(16, 185, 129, 0.3)', letterSpacing: '0.3px' }}
             onMouseOver={(e) => !loading && (e.target.style.transform = 'translateY(-2px)')}
             onMouseOut={(e) => !loading && (e.target.style.transform = 'translateY(0)')}
           >
-            <span style={{ fontSize: '18px' }}>💾</span>
             {loading ? 'REGISTRANDO...' : 'REGISTRAR EXPEDIENTE'}
           </button>
         </div>
