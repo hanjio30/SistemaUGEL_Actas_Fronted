@@ -504,7 +504,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
               <div>
                 <h1 style={{ fontSize: '26px', fontWeight: '700', color: '#ffffff', margin: '0', letterSpacing: '-0.5px' }}>
-                  MIS EXPEDIENTES
+                  EXPEDIENTES TOTALES
                 </h1>
                 <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.85)', margin: '4px 0 0 0', fontWeight: '400' }}>
                   Seguimiento y gestión de los expedientes recepcionados en la UGEL Santa

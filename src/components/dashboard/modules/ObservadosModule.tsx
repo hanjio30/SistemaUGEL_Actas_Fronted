@@ -416,7 +416,7 @@ export default function ObservadosModule() {
               fontWeight: 'bold'
             }}
           >
-            🔄 Actualizar
+            Actualizar
           </button>
         </div>
 
@@ -651,7 +651,7 @@ export default function ObservadosModule() {
                             fontWeight: 'bold'
                           }}
                         >
-                          👁️ Ver
+                          Ver
                         </button>
                         <button
                           onClick={() => handleAbrirCorreccion(exp)}
@@ -666,7 +666,7 @@ export default function ObservadosModule() {
                             fontWeight: 'bold'
                           }}
                         >
-                          ✅ Corregir
+                          Corregir
                         </button>
                       </div>
                     </td>
@@ -700,7 +700,7 @@ export default function ObservadosModule() {
             boxShadow: expedientes.length > 0 ? '0 2px 4px rgba(0,0,0,0.1)' : 'none'
           }}
         >
-          📊 Exportar a Excel
+          Exportar a Excel
         </button>
 
         <button
@@ -718,7 +718,7 @@ export default function ObservadosModule() {
             boxShadow: proximosVencer > 0 && !sendingNotifications ? '0 2px 4px rgba(0,0,0,0.1)' : 'none'
           }}
         >
-          {sendingNotifications ? '⏳ Enviando...' : `🔔 Notificar Vencimientos (${proximosVencer})`}
+          {sendingNotifications ? '⏳ Enviando...' : `Notificar Vencimientos (${proximosVencer})`}
         </button>
       </div>
 
@@ -767,7 +767,7 @@ export default function ObservadosModule() {
                 fontSize: '22px',
                 fontWeight: 'bold'
               }}>
-                📄 Detalle del Expediente
+                Detalle del Expediente
               </h3>
               <button
                 onClick={() => setShowModal(false)}
@@ -976,7 +976,7 @@ export default function ObservadosModule() {
                 fontSize: '22px',
                 fontWeight: 'bold'
               }}>
-                ✅ Corregir Expediente
+                Corregir Expediente
               </h3>
               <button
                 onClick={() => setShowCorrecionModal(false)}
@@ -1004,10 +1004,10 @@ export default function ObservadosModule() {
               border: '2px solid #10b981'
             }}>
               <div style={{ fontSize: '14px', color: '#065f46', lineHeight: '1.6' }}>
-                <strong>📝 Expediente:</strong> {expedienteACorregir.num_expediente}
+                <strong>Expediente:</strong> {expedienteACorregir.num_expediente}
               </div>
               <div style={{ fontSize: '14px', color: '#065f46', lineHeight: '1.6', marginTop: '8px' }}>
-                <strong>🔄 Acción:</strong> El estado cambiará a <strong>"RECEPCIONADO"</strong> y los <strong>días transcurridos se reiniciarán a 0</strong>.
+                <strong>Acción:</strong> El estado cambiará a <strong>"RECEPCIONADO"</strong> y los <strong>días transcurridos se reiniciarán a 0</strong>.
               </div>
             </div>
 
@@ -1077,7 +1077,7 @@ export default function ObservadosModule() {
                   fontWeight: 'bold'
                 }}
               >
-                ✅ Confirmar Corrección
+                Confirmar Corrección
               </button>
             </div>
           </div>
