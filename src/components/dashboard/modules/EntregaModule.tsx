@@ -968,7 +968,7 @@ export default function EntregaModule() {
               {/* Mostrar funcionario actual */}
               <div style={{ marginBottom: '15px', backgroundColor: '#e0f2fe', padding: '15px', borderRadius: '6px', border: '2px solid #0ea5d7' }}>
                 <label style={{ display: 'block', color: '#374151', fontWeight: 'bold', marginBottom: '8px', fontSize: '14px' }}>
-                  👤 Funcionario que entrega:
+                  Funcionario que entrega:
                 </label>
                 <p style={{ margin: '0', color: '#083f8f', fontSize: '18px', fontWeight: 'bold' }}>
                   {usuarioActual?.usuario || usuarioActual?.nombre || 'Usuario actual'}
