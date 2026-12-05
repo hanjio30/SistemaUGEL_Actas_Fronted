@@ -205,7 +205,7 @@ export default function AtencionModule() {
       {/* Header */}
       <div style={{ backgroundColor: '#ffffff', padding: '20px', borderRadius: '8px', marginBottom: '20px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
         <h1 style={{ fontSize: '24px', fontWeight: 'bold', color: '#083f8f', marginBottom: '16px' }}>
-          Atención de Expedientes
+          BANDEJA DE EXPEDIENTES
         </h1>
         
         {/* Usuario Actual */}
