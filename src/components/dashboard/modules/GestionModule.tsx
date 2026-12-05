@@ -9,6 +9,8 @@ export default function GestionModule() {
   const [busqueda, setBusqueda] = useState('');
   const [filtroEstado, setFiltroEstado] = useState('Todos');
   const [filtroFecha, setFiltroFecha] = useState('Este mes');
+  const [paginaActual, setPaginaActual] = useState(1);
+  const [porPagina, setPorPagina] = useState(10);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [modoEdicion, setModoEdicion] = useState(false);
@@ -220,6 +222,10 @@ const tipoDocumentoNombre =
     cargarExpedientes();
   }, []);
 
+  useEffect(() => {
+  setPaginaActual(1);
+  }, [busqueda, filtroEstado, filtroFecha, porPagina]);
+
   const cargarExpedientes = async () => {
     try {
       setLoading(true);
@@ -285,6 +291,36 @@ const tipoDocumentoNombre =
   const coincideFecha = filtrarPorFecha(exp.fecha_recepcion);
 
   return coincideBusqueda && coincideEstado && coincideFecha;
+});
+
+const totalPaginas = Math.max(1, Math.ceil(expedientesFiltrados.length / porPagina));
+const paginaSegura = Math.min(paginaActual, totalPaginas); // por si se borra el último de una página
+const inicio = (paginaSegura - 1) * porPagina;
+const expedientesPaginados = expedientesFiltrados.slice(inicio, inicio + porPagina);
+
+const obtenerPaginas = () => {
+  if (totalPaginas <= 7) return Array.from({ length: totalPaginas }, (_, i) => i + 1);
+  const paginas = [1];
+  if (paginaSegura > 3) paginas.push('...');
+  for (let i = Math.max(2, paginaSegura - 1); i <= Math.min(totalPaginas - 1, paginaSegura + 1); i++) {
+    paginas.push(i);
+  }
+  if (paginaSegura < totalPaginas - 2) paginas.push('...');
+  paginas.push(totalPaginas);
+  return paginas;
+};
+
+const estiloBotonPag = (activo = false, deshabilitado = false) => ({
+  minWidth: '36px',
+  padding: '8px 12px',
+  border: `2px solid ${activo ? colores.primario : colores.fondo}`,
+  borderRadius: '6px',
+  backgroundColor: activo ? colores.primario : colores.blanco,
+  color: activo ? colores.blanco : colores.texto,
+  fontSize: '14px',
+  fontWeight: '500',
+  cursor: deshabilitado ? 'not-allowed' : 'pointer',
+  opacity: deshabilitado ? 0.5 : 1
 });
 
   const verDetalleExpediente = async (id) => {
@@ -461,31 +497,28 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
           overflow: 'hidden'
         }}>
           {/* Header */}
-          <div style={{ 
-            padding: '24px',
-            borderBottom: `1px solid ${colores.fondo}`,
-            backgroundColor: colores.primario,
-            color: colores.blanco
+          <div style={{
+            background: 'linear-gradient(135deg, #083f8f 0%, #0ea5d7 100%)',
+            padding: '28px 32px'
           }}>
-            <h2 style={{ 
-              margin: '0',
-              fontSize: '24px',
-              fontWeight: '600',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px'
-            }}>
-              📋 MIS EXPEDIENTES
-            </h2>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <div>
+                <h1 style={{ fontSize: '26px', fontWeight: '700', color: '#ffffff', margin: '0', letterSpacing: '-0.5px' }}>
+                  MIS EXPEDIENTES
+                </h1>
+                <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.85)', margin: '4px 0 0 0', fontWeight: '400' }}>
+                  Seguimiento y gestión de los expedientes recepcionados en la UGEL Santa
+                </p>
+              </div>
+            </div>
           </div>
-
           {/* Barra de búsqueda y filtros */}
           <div style={{ padding: '24px', borderBottom: `1px solid ${colores.fondo}` }}>
             <div style={{ display: 'flex', gap: '12px', marginBottom: '16px', flexWrap: 'wrap' }}>
               <div style={{ flex: '1', minWidth: '200px' }}>
                 <input
                   type="text"
-                  placeholder="🔍 Buscar por N° expediente, solicitante, asunto..."
+                  placeholder="Buscar por N° expediente, solicitante, asunto..."
                   value={busqueda}
                   onInput={(e) => setBusqueda(e.target.value)}
                   style={{
@@ -577,7 +610,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                     </td>
                   </tr>
                 ) : (
-                  expedientesFiltrados.map((exp) => {
+                  expedientesPaginados.map((exp) => {
                     const dias = calcularDiasTranscurridos(exp.fecha_recepcion);
                     const limiteAlcanzado = dias >= 10;
                     const config = estadoConfig[exp.estado] || estadoConfig['RECEPCIONADO'];
@@ -646,7 +679,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                             onMouseOver={(e) => e.target.style.backgroundColor = colores.primario}
                             onMouseOut={(e) => e.target.style.backgroundColor = colores.secundario}
                           >
-                            👁️ Ver
+                            Visualizar
                           </button>
                         </td>
                       </tr>
@@ -657,14 +690,75 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
             </table>
           </div>
 
-          {/* Footer con contador */}
-          <div style={{ 
-            padding: '16px 24px', 
+          {/* Footer con contador y paginación */}
+          <div style={{
+            padding: '16px 24px',
             borderTop: `1px solid ${colores.fondo}`,
             fontSize: '14px',
-            color: colores.texto
+            color: colores.texto,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '16px',
+            flexWrap: 'wrap'
           }}>
-            Mostrando {expedientesFiltrados.length} de {expedientes.length} expedientes
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <span>
+                Mostrando {expedientesFiltrados.length === 0 ? 0 : inicio + 1}–{Math.min(inicio + porPagina, expedientesFiltrados.length)} de {expedientesFiltrados.length} expedientes
+                {expedientesFiltrados.length !== expedientes.length && ` (${expedientes.length} en total)`}
+              </span>
+              <select
+                value={porPagina}
+                onChange={(e) => setPorPagina(Number(e.target.value))}
+                style={{
+                  padding: '6px 10px',
+                  border: `2px solid ${colores.fondo}`,
+                  borderRadius: '6px',
+                  fontSize: '13px',
+                  backgroundColor: colores.blanco,
+                  cursor: 'pointer',
+                  outline: 'none'
+                }}
+              >
+                <option value={10}>10 por página</option>
+                <option value={20}>20 por página</option>
+                <option value={50}>50 por página</option>
+              </select>
+            </div>
+
+            {totalPaginas > 1 && (
+              <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
+                <button
+                  onClick={() => setPaginaActual(paginaSegura - 1)}
+                  disabled={paginaSegura === 1}
+                  style={estiloBotonPag(false, paginaSegura === 1)}
+                >
+                  ← Anterior
+                </button>
+
+                {obtenerPaginas().map((p, i) =>
+                  p === '...' ? (
+                    <span key={`puntos-${i}`} style={{ padding: '0 4px' }}>…</span>
+                  ) : (
+                    <button
+                      key={p}
+                      onClick={() => setPaginaActual(p)}
+                      style={estiloBotonPag(p === paginaSegura)}
+                    >
+                      {p}
+                    </button>
+                  )
+                )}
+
+                <button
+                  onClick={() => setPaginaActual(paginaSegura + 1)}
+                  disabled={paginaSegura === totalPaginas}
+                  style={estiloBotonPag(false, paginaSegura === totalPaginas)}
+                >
+                  Siguiente →
+                </button>
+              </div>
+            )}
           </div>
         </div>
       ) : (
@@ -755,7 +849,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                 alignItems: 'center',
                 gap: '12px'
               }}>
-                📄 EXPEDIENTE N° {expedienteSeleccionado.num_expediente}
+                EXPEDIENTE N° {expedienteSeleccionado.num_expediente}
               </h2>
               <button
                 onClick={cerrarDetalle}
@@ -1068,7 +1162,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                     onMouseOver={(e) => e.target.style.opacity = '0.8'}
                     onMouseOut={(e) => e.target.style.opacity = '1'}
                   >
-                    💾 Guardar Cambios
+                    Guardar Cambios
                   </button>
                   <button
                     onClick={cancelarEdicion}
@@ -1086,7 +1180,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                     onMouseOver={(e) => e.target.style.borderColor = colores.texto}
                     onMouseOut={(e) => e.target.style.borderColor = colores.fondo}
                   >
-                    ✕ Cancelar
+                    Cancelar
                   </button>
                 </>
               ) : (
@@ -1107,7 +1201,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                     onMouseOver={(e) => e.target.style.backgroundColor = colores.primario}
                     onMouseOut={(e) => e.target.style.backgroundColor = colores.secundario}
                   >
-                    ✏️ Editar Expediente
+                    Editar Expediente
                   </button>
                   <button
                     onClick={borrarExpediente}
@@ -1125,7 +1219,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                     onMouseOver={(e) => e.target.style.opacity = '0.8'}
                     onMouseOut={(e) => e.target.style.opacity = '1'}
                   >
-                    🗑️ Borrar Expediente
+                    Borrar Expediente
                   </button>
                   <button
                     onClick={imprimirExpediente}
@@ -1143,7 +1237,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                     onMouseOver={(e) => e.target.style.borderColor = colores.texto}
                     onMouseOut={(e) => e.target.style.borderColor = colores.fondo}
                   >
-                    🖨️ Imprimir
+                    Imprimir
                   </button>
                 </>
               )}
