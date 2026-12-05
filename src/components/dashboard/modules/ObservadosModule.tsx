@@ -112,9 +112,7 @@ export default function ObservadosModule() {
     if (!expedienteACorregir) return;
 
     try {
-      // ✅ IMPORTANTE: Al corregir, actualizamos la fecha de recepción a HOY
-      // para que los días transcurridos empiecen desde 0
-      // ✅ CORRECCIÓN: Generar fecha local sin desfase UTC
+
           const hoy = new Date();
           const año = hoy.getFullYear();
           const mes = String(hoy.getMonth() + 1).padStart(2, '0');
@@ -155,7 +153,7 @@ export default function ObservadosModule() {
 
       const data = await response.json();
       
-      showNotification('✅ Expediente corregido y cambiado a RECEPCIONADO. Los días transcurridos se reiniciaron a 0.', 'success');
+      showNotification('Expediente corregido y cambiado a RECEPCIONADO. Los días transcurridos se reiniciaron a 0.', 'success');
       setShowCorrecionModal(false);
       setExpedienteACorregir(null);
       
@@ -250,7 +248,7 @@ export default function ObservadosModule() {
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
       
-      showNotification('✅ Archivo Excel descargado correctamente', 'success');
+      showNotification('Archivo Excel descargado correctamente', 'success');
     } catch (err) {
       showNotification('Error al exportar la lista: ' + err.message, 'error');
       console.error('Error:', err);
@@ -399,7 +397,7 @@ export default function ObservadosModule() {
               fontWeight: 'bold',
               color: '#083f8f'
             }}>
-              EXPEDIENTES OBSERVADOS
+              SUBSANACIÓN PENDIENTE
             </h2>
           </div>
           
