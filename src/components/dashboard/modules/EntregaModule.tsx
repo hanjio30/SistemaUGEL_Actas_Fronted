@@ -430,7 +430,7 @@ export default function EntregaModule() {
               {/* Datos del solicitante */}
               <div style={{ marginBottom: '12px' }}>
                 <h4 style={{ color: '#083f8f', marginBottom: '6px', fontSize: '12px', fontWeight: 'bold', textTransform: 'uppercase' }}>
-                  📋 Datos del Solicitante
+                  Datos del Solicitante
                 </h4>
                 <div style={{ paddingLeft: '8px', fontSize: '11px' }}>
                   <p style={{ margin: '3px 0', color: '#374151' }}>
@@ -448,7 +448,7 @@ export default function EntregaModule() {
               {/* Documento entregado */}
               <div style={{ marginBottom: '12px', backgroundColor: '#fef3c7', padding: '8px', borderRadius: '4px', border: '1px solid #fbbf24' }}>
                 <h4 style={{ color: '#92400e', marginBottom: '4px', fontSize: '12px', fontWeight: 'bold', textTransform: 'uppercase' }}>
-                  📄 Documento Entregado
+                  Documento Entregado
                 </h4>
                 <p style={{ margin: '0', color: '#78350f', fontSize: '11px', fontWeight: '600' }}>
                   {voucherData.asunto.nombre_asunto}
@@ -460,7 +460,7 @@ export default function EntregaModule() {
               {/* Recibido por */}
               <div style={{ marginBottom: '15px' }}>
                 <h4 style={{ color: '#083f8f', marginBottom: '8px', fontSize: '12px', fontWeight: 'bold', textTransform: 'uppercase' }}>
-                  ✍️ Recibido Por
+                  Recibido Por
                 </h4>
                 <div style={{ paddingLeft: '8px' }}>
                   <div style={{ marginBottom: '6px', fontSize: '11px' }}>
@@ -497,7 +497,7 @@ export default function EntregaModule() {
                   <div style={{ marginTop: '20px', marginBottom: '8px' }}>
                     <div style={{ borderBottom: '2px solid #000', width: '60%', margin: '0 auto' }}></div>
                     <p style={{ textAlign: 'center', margin: '6px 0 0 0', fontSize: '10px', color: '#6b7280', fontStyle: 'italic' }}>
-                      Firma y Huella Digital
+                      Firma y Huella
                     </p>
                   </div>
                 </div>
@@ -508,7 +508,7 @@ export default function EntregaModule() {
               {/* Entregado por */}
               <div style={{ marginBottom: '12px' }}>
                 <h4 style={{ color: '#083f8f', marginBottom: '6px', fontSize: '12px', fontWeight: 'bold', textTransform: 'uppercase' }}>
-                  👤 Entregado Por
+                  Entregado Por
                 </h4>
                 <div style={{ paddingLeft: '8px', fontSize: '11px' }}>
                   <p style={{ margin: '3px 0', color: '#374151' }}>
@@ -525,7 +525,7 @@ export default function EntregaModule() {
                   <div style={{ borderTop: '1px dashed #d1d5db', margin: '12px 0' }}></div>
                   <div style={{ marginBottom: '12px' }}>
                     <h4 style={{ color: '#083f8f', marginBottom: '4px', fontSize: '12px', fontWeight: 'bold', textTransform: 'uppercase' }}>
-                      📝 Observaciones
+                      Observaciones
                     </h4>
                     <p style={{ margin: '0', color: '#374151', fontSize: '10px', paddingLeft: '8px', fontStyle: 'italic' }}>
                       {voucherData.observaciones}
@@ -539,7 +539,7 @@ export default function EntregaModule() {
                 <div style={{ marginBottom: '8px' }}>
                   <div style={{ border: '2px dashed #6b7280', padding: '8px', display: 'inline-block', borderRadius: '4px' }}>
                     <p style={{ margin: '0', color: '#6b7280', fontSize: '10px', fontWeight: '600' }}>
-                      [SELLO INSTITUCIONAL]
+                      [                   ]
                     </p>
                   </div>
                 </div>
@@ -554,7 +554,7 @@ export default function EntregaModule() {
 
             {/* Nota de copias */}
             <div className="no-print" style={{ textAlign: 'center', fontSize: '12px', color: '#6b7280', marginBottom: '20px', fontStyle: 'italic' }}>
-              <p style={{ margin: '5px 0' }}>💡 Consejo: Imprima dos copias</p>
+              <p style={{ margin: '5px 0' }}>Consejo: Imprima dos copias</p>
               <p style={{ margin: '5px 0' }}>✅ Una copia para el solicitante | 📁 Una copia para archivo UGEL</p>
             </div>
 
@@ -577,7 +577,7 @@ export default function EntregaModule() {
                 onMouseOver={(e) => e.target.style.backgroundColor = '#062b66'}
                 onMouseOut={(e) => e.target.style.backgroundColor = '#083f8f'}
               >
-                🖨️ Imprimir Cargo
+                Imprimir Cargo
               </button>
               <button
                 onClick={reiniciar}
@@ -596,7 +596,7 @@ export default function EntregaModule() {
                 onMouseOver={(e) => e.target.style.backgroundColor = '#059669'}
                 onMouseOut={(e) => e.target.style.backgroundColor = '#10b981'}
               >
-                ➕ Nueva Entrega
+                Nueva Entrega
               </button>
             </div>
           </div>
@@ -612,17 +612,17 @@ export default function EntregaModule() {
         {/* Header mejorado */}
         <div style={{ marginBottom: '30px', borderBottom: '3px solid #083f8f', paddingBottom: '15px', background: 'linear-gradient(135deg, #083f8f 0%, #0ea5d7 100%)', padding: '20px', borderRadius: '8px 8px 0 0', marginLeft: '-30px', marginRight: '-30px', marginTop: '-30px' }}>
           <h2 style={{ color: '#ffffff', margin: '0 0 5px 0', fontSize: '28px', fontWeight: 'bold', textAlign: 'center' }}>
-            📦 Módulo de Entrega de Documentos
+            Constancia de Recojo
           </h2>
           <p style={{ color: '#e0f2fe', margin: '5px 0 0 0', fontSize: '14px', textAlign: 'center' }}>
-            Sistema de Registro de Entregas - UGEL Santa
+            Verificación de identidad y registro de conformidad del solicitante
           </p>
           
           {/* Usuario Actual */}
           {usuarioActual && (
             <div style={{ marginTop: '12px', padding: '8px 12px', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: '6px', textAlign: 'center' }}>
               <p style={{ fontSize: '14px', color: '#ffffff', margin: '0' }}>
-                👤 Usuario: <strong>{usuarioActual.usuario || usuarioActual.nombre}</strong>
+                Usuario: <strong>{usuarioActual.usuario || usuarioActual.nombre}</strong>
               </p>
             </div>
           )}
@@ -664,7 +664,7 @@ export default function EntregaModule() {
         {/* Búsqueda mejorada */}
         <div style={{ marginBottom: '30px', backgroundColor: '#f9fafb', padding: '20px', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
           <label style={{ display: 'block', color: '#374151', fontWeight: 'bold', marginBottom: '10px', fontSize: '16px' }}>
-            🔍 Buscar Expediente Listo para Entrega
+            Buscar Expediente Listo para Entrega
           </label>
           <p style={{ color: '#6b7280', fontSize: '13px', marginBottom: '10px' }}>
             Ingrese el número de expediente o el código de seguimiento
@@ -705,7 +705,7 @@ export default function EntregaModule() {
               onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#062b66')}
               onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#083f8f')}
             >
-              {loading ? '🔄 Buscando...' : '🔍 Buscar'}
+              {loading ? 'Buscando...' : 'Buscar'}
             </button>
           </div>
         </div>
@@ -724,8 +724,7 @@ export default function EntregaModule() {
               border: '2px solid #10b981'
             }}>
               <h3 style={{ color: '#083f8f', marginBottom: '15px', fontSize: '18px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '24px' }}>✅</span>
-                EXPEDIENTE ENCONTRADO
+                INFORMACIÓN DEL EXPEDIENTE
               </h3>
               
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '15px' }}>
@@ -769,7 +768,6 @@ export default function EntregaModule() {
               border: '2px solid #fbbf24'
             }}>
               <h3 style={{ color: '#083f8f', marginBottom: '20px', fontSize: '18px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '24px' }}>🔐</span>
                 VERIFICACIÓN DE IDENTIDAD
               </h3>
               
@@ -876,7 +874,7 @@ export default function EntregaModule() {
                   border: '2px solid #f59e0b'
                 }}>
                   <h4 style={{ color: '#92400e', marginBottom: '15px', fontSize: '16px', fontWeight: 'bold' }}>
-                    📋 Datos del Tercero Autorizado
+                    Datos del Tercero Autorizado
                   </h4>
                   
                   <div style={{ marginBottom: '15px' }}>
@@ -948,7 +946,7 @@ export default function EntregaModule() {
                       />
                       {deliveryData.documentoAutorizacion && (
                         <p style={{ margin: '5px 0 0 0', color: '#10b981', fontSize: '12px', fontWeight: '600' }}>
-                          ✅ Archivo seleccionado: {deliveryData.documentoAutorizacion.name}
+                          Archivo seleccionado: {deliveryData.documentoAutorizacion.name}
                         </p>
                       )}
                     </div>
@@ -964,7 +962,6 @@ export default function EntregaModule() {
               marginBottom: '25px'
             }}>
               <h3 style={{ color: '#083f8f', marginBottom: '15px', fontSize: '18px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '24px' }}>📝</span>
                 INFORMACIÓN ADICIONAL
               </h3>
               
@@ -977,7 +974,7 @@ export default function EntregaModule() {
                   {usuarioActual?.usuario || usuarioActual?.nombre || 'Usuario actual'}
                 </p>
                 <p style={{ margin: '8px 0 0 0', color: '#6b7280', fontSize: '12px', fontStyle: 'italic' }}>
-                  ✅ Este nombre se registrará automáticamente en el cargo de entrega
+                  Este nombre se registrará automáticamente en el cargo de entrega
                 </p>
               </div>
               
