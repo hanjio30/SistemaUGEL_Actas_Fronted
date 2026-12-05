@@ -205,14 +205,14 @@ export default function AtencionModule() {
       {/* Header */}
       <div style={{ backgroundColor: '#ffffff', padding: '20px', borderRadius: '8px', marginBottom: '20px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
         <h1 style={{ fontSize: '24px', fontWeight: 'bold', color: '#083f8f', marginBottom: '16px' }}>
-          📋 Atención de Expedientes
+          Atención de Expedientes
         </h1>
         
         {/* Usuario Actual */}
         {usuarioActual && (
           <div style={{ marginBottom: '16px', padding: '8px 12px', backgroundColor: '#eff6ff', borderRadius: '6px' }}>
             <p style={{ fontSize: '14px', color: '#083f8f' }}>
-              👤 Usuario: <strong>{usuarioActual.usuario || usuarioActual.nombre}</strong>
+              Usuario: <strong>{usuarioActual.usuario || usuarioActual.nombre}</strong>
             </p>
           </div>
         )}
@@ -238,15 +238,6 @@ export default function AtencionModule() {
               onFocus={(e) => e.target.style.borderColor = '#083f8f'}
               onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
             />
-            <span style={{
-              position: 'absolute',
-              left: '14px',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              fontSize: '18px'
-            }}>
-              🔍
-            </span>
           </div>
           {busqueda && (
             <p style={{ fontSize: '12px', color: '#6b7280', marginTop: '8px' }}>
@@ -725,7 +716,7 @@ export default function AtencionModule() {
                   opacity: guardando ? 0.5 : 1
                 }}
               >
-                {guardando ? '⏳ Guardando...' : '💾 GUARDAR ATENCIÓN'}
+                {guardando ? '⏳ Guardando...' : 'GUARDAR ATENCIÓN'}
               </button>
             </div>
           </div>
