@@ -623,16 +623,16 @@ const expediente = await expedienteResponse.json();
                       onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#0c93c1')}
                       onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#0ea5d7')}
                     >
-                      {loading ? '⏳' : '🔍 Buscar'}
+                      {loading ? '⏳' : 'Buscar'}
                     </button>
                     <button
                       onClick={abrirModalNuevo}
                       disabled={loading}
-                      style={{ padding: '11px 18px', backgroundColor: '#10b981', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)' }}
-                      onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#059669')}
-                      onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#10b981')}
+                      style={{ padding: '11px 18px', backgroundColor: '#254e8d', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)' }}
+                      onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#083f8f')}
+                      onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#254e8d')}
                     >
-                      ➕ Nuevo
+                      Nuevo
                     </button>
                   </div>
                 </div>
@@ -710,7 +710,7 @@ const expediente = await expedienteResponse.json();
                 </select>
               ) : (
                 <div style={{ width: '100%', padding: '11px 14px', border: '2px solid #fbbf24', borderRadius: '8px', fontSize: '14px', fontWeight: '500', backgroundColor: '#fef3c7', color: '#92400e' }}>
-                  ⚠️ No hay asuntos activos disponibles para {tipoDocumento}
+                  No hay asuntos activos disponibles para {tipoDocumento}
                 </div>
               )}
             </div>
@@ -765,6 +765,7 @@ const expediente = await expedienteResponse.json();
                 style={{ width: '100%', padding: '11px 14px', border: '2px solid #e2e8f0', borderRadius: '8px', fontSize: '14px', fontWeight: '500', transition: 'all 0.2s', outline: 'none' }}
                 onFocus={(e) => e.target.style.borderColor = '#0ea5d7'}
                 onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+                disabled 
               />
             </div>
           </div>
@@ -773,14 +774,12 @@ const expediente = await expedienteResponse.json();
         {/* Mensajes de Estado */}
         {error && (
           <div style={{ backgroundColor: '#fef2f2', border: '2px solid #dc2626', color: '#991b1b', padding: '14px 16px', borderRadius: '10px', marginBottom: '20px', fontSize: '14px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '10px', boxShadow: '0 2px 4px rgba(220, 38, 38, 0.1)' }}>
-            <span style={{ fontSize: '18px' }}>⚠️</span>
             {error}
           </div>
         )}
 
         {success && (
           <div style={{ backgroundColor: '#f0fdf4', border: '2px solid #10b981', color: '#065f46', padding: '14px 16px', borderRadius: '10px', marginBottom: '20px', fontSize: '14px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '10px', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.1)' }}>
-            <span style={{ fontSize: '18px' }}>✅</span>
             {success}
           </div>
         )}
@@ -820,7 +819,7 @@ const expediente = await expedienteResponse.json();
                   Registrar Nuevo Solicitante
                 </h2>
                 <p style={{ fontSize: '13px', color: '#64748b', margin: '4px 0 0 0' }}>
-                  Complete los datos del {tipoSolicitante === 'Natural' ? 'ciudadano' : 'institución'}
+                  Complete los datos para {tipoSolicitante === 'Natural' ? 'ciudadano' : 'institución'}
                 </p>
               </div>
             </div>
@@ -955,7 +954,6 @@ const expediente = await expedienteResponse.json();
                   e.target.style.transform = 'translateY(0)';
                 }}
               >
-                <span style={{ fontSize: '18px' }}>🖨️</span>
                 IMPRIMIR CARGO
               </button>
               <button
