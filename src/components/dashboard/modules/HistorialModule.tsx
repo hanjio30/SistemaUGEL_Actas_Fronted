@@ -134,18 +134,6 @@ export default function HistorialModule() {
           color: 'white'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{
-              width: '60px',
-              height: '60px',
-              background: 'rgba(255, 255, 255, 0.2)',
-              borderRadius: '12px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '32px'
-            }}>
-              📜
-            </div>
             <div style={{ flex: 1 }}>
               <h1 style={{
                 fontSize: '32px',
@@ -153,10 +141,10 @@ export default function HistorialModule() {
                 marginBottom: '8px',
                 textShadow: '2px 2px 4px rgba(0,0,0,0.2)'
               }}>
-                Historial de Expedientes
+                Registro de Movimientos
               </h1>
               <p style={{ fontSize: '15px', opacity: 0.95 }}>
-                Consulta la trazabilidad completa y genera reportes profesionales
+                Conoce cada movimiento de tus expedientes y descarga reportes profesionales
               </p>
             </div>
           </div>
@@ -180,7 +168,7 @@ export default function HistorialModule() {
               alignItems: 'center',
               gap: '8px'
             }}>
-              <span>📋</span> Seleccionar Expediente
+             Seleccionar Expediente
             </h2>
 
             {/* Buscador mejorado */}
@@ -202,13 +190,6 @@ export default function HistorialModule() {
                 onFocus={(e) => e.target.style.borderColor = '#0ea5d7'}
                 onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
               />
-              <span style={{
-                position: 'absolute',
-                left: '12px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                fontSize: '18px'
-              }}>🔍</span>
             </div>
 
             {/* Contador de resultados */}
@@ -653,7 +634,7 @@ export default function HistorialModule() {
                         }
                       }}
                     >
-                      <span style={{ fontSize: '24px' }}>{exporting ? '⏳' : '📊'}</span>
+                      <span style={{ fontSize: '24px' }}>{exporting ? '⏳' : ''}</span>
                       {exporting ? 'Generando PDF...' : 'Exportar PDF'}
                     </button>
                   </div>

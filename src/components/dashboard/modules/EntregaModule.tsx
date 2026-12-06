@@ -664,7 +664,7 @@ export default function EntregaModule() {
         {/* Búsqueda mejorada */}
         <div style={{ marginBottom: '30px', backgroundColor: '#f9fafb', padding: '20px', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
           <label style={{ display: 'block', color: '#374151', fontWeight: 'bold', marginBottom: '10px', fontSize: '16px' }}>
-            Buscar Expediente Listo para Entrega
+            Buscar Expediente "Listo para Entregar"
           </label>
           <p style={{ color: '#6b7280', fontSize: '13px', marginBottom: '10px' }}>
             Ingrese el número de expediente o el código de seguimiento
