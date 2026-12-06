@@ -1,5 +1,42 @@
 /** @jsxImportSource preact */
 import { useState, useEffect } from 'preact/hooks';
+const Icon = ({ children, size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {children}
+  </svg>
+);
+
+const IconEditar = () => (
+  <Icon>
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+  </Icon>
+);
+
+const IconBloquear = () => (
+  <Icon>
+    <rect x="3" y="11" width="18" height="11" rx="2" />
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+  </Icon>
+);
+
+const IconDesbloquear = () => (
+  <Icon>
+    <rect x="3" y="11" width="18" height="11" rx="2" />
+    <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+  </Icon>
+);
+
+const IconEliminar = () => (
+  <Icon>
+    <polyline points="3 6 5 6 21 6" />
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+    <path d="M10 11v6" />
+    <path d="M14 11v6" />
+    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+  </Icon>
+);
 
 export default function UsuariosModule() {
   const [usuarios, setUsuarios] = useState([]);
@@ -336,10 +373,10 @@ export default function UsuariosModule() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
           <div>
             <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#083f8f', margin: '0 0 8px 0' }}>
-              👥 Gestión de Usuarios
+              Usuarios y accesos
             </h1>
             <p style={{ fontSize: '14px', color: '#6b7280', margin: '0' }}>
-              Administra los usuarios del sistema
+              Gestiona las cuentas y los permisos del personal que utiliza el sistema de actas
             </p>
           </div>
           <button
@@ -731,11 +768,11 @@ export default function UsuariosModule() {
                               gap: '4px',
                               transition: 'all 0.2s'
                             }}
-                            onMouseOver={(e) => e.target.style.backgroundColor = '#0891b2'}
-                            onMouseOut={(e) => e.target.style.backgroundColor = '#0ea5d7'}
+                            onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#0891b2'}
+                            onMouseOut={(e) => e.currentTargett.style.backgroundColor = '#0ea5d7'}
                             title="Editar usuario"
                           >
-                            ✏️
+                            <IconEditar />
                           </button>
                           <button
                             onClick={() => cambiarEstado(usuario.id, usuario.estado, usuario.nombre_completo)}
@@ -753,11 +790,11 @@ export default function UsuariosModule() {
                               gap: '4px',
                               transition: 'all 0.2s'
                             }}
-                            onMouseOver={(e) => e.target.style.opacity = '0.8'}
-                            onMouseOut={(e) => e.target.style.opacity = '1'}
+                            onMouseOver={(e) => e.currentTarget.style.opacity = '0.8'}
+                            onMouseOut={(e) => e.currentTarget.style.opacity = '1'}
                             title={usuario.estado === 'Activo' ? 'Desactivar' : 'Activar'}
                           >
-                            {usuario.estado === 'Activo' ? '🔒' : '🔓'}
+                            {usuario.estado === 'Activo' ? <IconBloquear /> : <IconDesbloquear />}
                           </button>
                           <button
                             onClick={() => eliminarUsuario(usuario.id, usuario.nombre_completo)}
@@ -775,11 +812,11 @@ export default function UsuariosModule() {
                               gap: '4px',
                               transition: 'all 0.2s'
                             }}
-                            onMouseOver={(e) => e.target.style.backgroundColor = '#b91c1c'}
-                            onMouseOut={(e) => e.target.style.backgroundColor = '#dc2626'}
+                            onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#b91c1c'}
+                            onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#dc2626'}
                             title="Eliminar usuario"
                           >
-                            🗑️
+                            <IconEliminar />
                           </button>
                         </div>
                       </td>

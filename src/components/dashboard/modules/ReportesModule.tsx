@@ -806,8 +806,8 @@ export default function ReportesModule({ usuario }) {
 
       <div class="rp-top">
         <div>
-          <h1>Reportes y estadísticas</h1>
-          <p>Seguimiento de expedientes, plazos de atención y entregas para la toma de decisiones.</p>
+          <h1>Centro de Análisis</h1>
+          <p>Analiza plazos, entregas y estado de los expedientes en un solo lugar para tomar mejores decisiones.</p>
         </div>
         {usuario && <div class="rp-user">Sesión: <b>{usuario.nombre_completo || usuario.usuario || usuario.nombre}</b></div>}
       </div>
