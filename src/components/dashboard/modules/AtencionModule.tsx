@@ -2,6 +2,34 @@
 import { useState, useEffect } from 'preact/hooks';
 
 import { contarDiasHabiles } from '../../../utils/diasHabiles';
+const Icon = ({ children, size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {children}
+  </svg>
+);
+
+const IconAtender = () => (
+  <Icon>
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+  </Icon>
+);
+
+const IconCancelar = () => (
+  <Icon>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </Icon>
+);
+
+const IconGuardar = () => (
+  <Icon>
+    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+    <polyline points="17 21 17 13 7 13 7 21" />
+    <polyline points="7 3 7 8 15 8" />
+  </Icon>
+);
 const API_BASE = 'https://sistemaugel-actas-backend.onrender.com/api';
 
 export default function AtencionModule() {
@@ -436,12 +464,16 @@ export default function AtencionModule() {
                       fontSize: '14px',
                       fontWeight: '600',
                       cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '8px',
                       transition: 'background-color 0.2s'
                     }}
-                    onMouseOver={(e) => e.target.style.backgroundColor = '#062d6b'}
-                    onMouseOut={(e) => e.target.style.backgroundColor = '#083f8f'}
+                    onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#062d6b'}
+                    onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#083f8f'}
                   >
-                    ✏️ Atender Expediente
+                    <IconAtender /> Atender Expediente
                   </button>
                 ) : (
                   <div style={{ 
@@ -497,7 +529,7 @@ export default function AtencionModule() {
             {/* Header del Modal */}
             <div style={{ padding: '24px', borderBottom: '1px solid #e5e7eb' }}>
               <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#083f8f' }}>
-                ⚙️ ATENCIÓN DE EXPEDIENTE N° {expedienteSeleccionado.num_expediente}
+                ATENCIÓN DE EXPEDIENTE N° {expedienteSeleccionado.num_expediente}
               </h2>
             </div>
 
@@ -696,11 +728,15 @@ export default function AtencionModule() {
                   fontSize: '14px',
                   fontWeight: '600',
                   cursor: guardando ? 'not-allowed' : 'pointer',
-                  opacity: guardando ? 0.5 : 1
+                  opacity: guardando ? 0.5 : 1,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px'
                 }}
               >
-                Cancelar
+                <IconCancelar /> Cancelar
               </button>
+
               <button
                 onClick={guardarAtencion}
                 disabled={guardando}
@@ -713,10 +749,13 @@ export default function AtencionModule() {
                   fontSize: '14px',
                   fontWeight: '600',
                   cursor: guardando ? 'not-allowed' : 'pointer',
-                  opacity: guardando ? 0.5 : 1
+                  opacity: guardando ? 0.5 : 1,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px'
                 }}
               >
-                {guardando ? '⏳ Guardando...' : 'GUARDAR ATENCIÓN'}
+                {guardando ? '⏳ Guardando...' : <><IconGuardar /> GUARDAR ATENCIÓN</>}
               </button>
             </div>
           </div>

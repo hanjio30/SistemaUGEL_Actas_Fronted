@@ -1183,9 +1183,6 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                     minute: '2-digit'
                   })}
                 </p>
-                <p style={{ margin: '8px 0 0 0', fontSize: '10px' }}>
-                  Sistema de Gestión y Seguimiento de Expedientes
-                </p>
               </div>
             </div>
 
