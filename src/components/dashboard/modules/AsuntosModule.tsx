@@ -1,6 +1,28 @@
 /** @jsxImportSource preact */
 import { useState, useEffect } from 'preact/hooks';
+const Icon = ({ children, size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {children}
+  </svg>
+);
 
+const IconEditar = () => (
+  <Icon>
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+  </Icon>
+);
+
+const IconEliminar = () => (
+  <Icon>
+    <polyline points="3 6 5 6 21 6" />
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+    <path d="M10 11v6" />
+    <path d="M14 11v6" />
+    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+  </Icon>
+);
 export default function AsuntosModule() {
   const [documentos, setDocumentos] = useState([]);
   const [asuntos, setAsuntos] = useState([]);
@@ -311,7 +333,7 @@ export default function AsuntosModule() {
             textTransform: 'uppercase',
             letterSpacing: '0.5px'
           }}>
-            📄 Tipo de Documento:
+            Tipo de Documento:
           </label>
           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
             {documentos.map((doc) => (
@@ -390,7 +412,6 @@ export default function AsuntosModule() {
                     {estadisticas.total}
                   </p>
                 </div>
-                <span style={{ fontSize: '40px' }}>📊</span>
               </div>
             </div>
 
@@ -427,7 +448,6 @@ export default function AsuntosModule() {
                     {estadisticas.activos}
                   </p>
                 </div>
-                <span style={{ fontSize: '40px' }}>✅</span>
               </div>
             </div>
 
@@ -464,7 +484,6 @@ export default function AsuntosModule() {
                     {estadisticas.inactivos}
                   </p>
                 </div>
-                <span style={{ fontSize: '40px' }}>❌</span>
               </div>
             </div>
           </div>
@@ -538,7 +557,7 @@ export default function AsuntosModule() {
                   transition: 'all 0.2s'
                 }}
               >
-                ✅ Activos ({estadisticas.activos})
+                Activos ({estadisticas.activos})
               </button>
               <button
                 onClick={() => setFiltroEstado('inactivos')}
@@ -579,7 +598,6 @@ export default function AsuntosModule() {
                 transition: 'all 0.2s'
               }}
             >
-              <span style={{ fontSize: '18px' }}>➕</span>
               Nuevo Asunto
             </button>
           </div>
@@ -730,12 +748,6 @@ export default function AsuntosModule() {
                             alignItems: 'center',
                             gap: '10px'
                           }}>
-                            <span style={{ 
-                              fontSize: '18px',
-                              opacity: asunto.activo ? '1' : '0.4'
-                            }}>
-                              📄
-                            </span>
                             <span style={{
                               opacity: asunto.activo ? '1' : '0.5'
                             }}>
@@ -768,7 +780,7 @@ export default function AsuntosModule() {
                             }}
                             title="Click para cambiar estado"
                           >
-                            <span>{asunto.activo ? '✅' : '❌'}</span>
+                            <span>{asunto.activo ? '' : ''}</span>
                             {asunto.activo ? 'Activo' : 'Inactivo'}
                           </button>
                         </td>
@@ -782,45 +794,45 @@ export default function AsuntosModule() {
                             justifyContent: 'center'
                           }}>
                             <button
-                              onClick={() => abrirModal(asunto)}
-                              disabled={loading}
-                              style={{
-                                backgroundColor: '#0ea5d7',
-                                color: '#ffffff',
-                                padding: '10px 16px',
-                                borderRadius: '8px',
-                                border: 'none',
-                                fontSize: '16px',
-                                cursor: loading ? 'not-allowed' : 'pointer',
-                                transition: 'all 0.2s',
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '6px'
-                              }}
-                              title="Editar asunto"
-                            >
-                              ✏️
-                            </button>
+                            onClick={() => abrirModal(asunto)}
+                            disabled={loading}
+                            aria-label="Editar asunto"
+                            style={{
+                              backgroundColor: '#0ea5d7',
+                              color: '#ffffff',
+                              padding: '10px 12px',
+                              borderRadius: '8px',
+                              border: 'none',
+                              cursor: loading ? 'not-allowed' : 'pointer',
+                              transition: 'all 0.2s',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center'
+                            }}
+                            title="Editar asunto"
+                          >
+                            <IconEditar />
+                          </button>
                             <button
-                              onClick={() => confirmarEliminar(asunto)}
-                              disabled={loading}
-                              style={{
-                                backgroundColor: '#dc2626',
-                                color: '#ffffff',
-                                padding: '10px 16px',
-                                borderRadius: '8px',
-                                border: 'none',
-                                fontSize: '16px',
-                                cursor: loading ? 'not-allowed' : 'pointer',
-                                transition: 'all 0.2s',
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '6px'
-                              }}
-                              title="Eliminar asunto"
-                            >
-                              🗑️
-                            </button>
+                            onClick={() => confirmarEliminar(asunto)}
+                            disabled={loading}
+                            aria-label="Eliminar asunto"
+                            style={{
+                              backgroundColor: '#dc2626',
+                              color: '#ffffff',
+                              padding: '10px 12px',
+                              borderRadius: '8px',
+                              border: 'none',
+                              cursor: loading ? 'not-allowed' : 'pointer',
+                              transition: 'all 0.2s',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center'
+                            }}
+                            title="Eliminar asunto"
+                          >
+                            <IconEliminar />
+                          </button>
                           </div>
                         </td>
                       </tr>
@@ -1022,7 +1034,6 @@ export default function AsuntosModule() {
                       gap: '8px'
                     }}
                   >
-                    <span>💾</span>
                     {loading ? 'Guardando...' : 'Guardar'}
                   </button>
                 </div>

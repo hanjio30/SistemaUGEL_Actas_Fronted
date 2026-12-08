@@ -868,7 +868,7 @@ export default function UsuariosModule() {
                 color: '#083f8f',
                 margin: '0'
               }}>
-                {editingUser ? '✏️ Editar Usuario' : '➕ Nuevo Usuario'}
+                {editingUser ? 'Editar Usuario' : 'Nuevo Usuario'}
               </h2>
               <p style={{
                 fontSize: '14px',
