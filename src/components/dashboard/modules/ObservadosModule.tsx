@@ -1,7 +1,77 @@
 /** @jsxImportSource preact */
 import { useState, useEffect } from 'preact/hooks';
 import { contarDiasHabiles } from '../../../utils/diasHabiles';
+const Icon = ({ children, size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {children}
+  </svg>
+);
 
+const IconVer = () => (
+  <Icon size={16}>
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+    <circle cx="12" cy="12" r="3" />
+  </Icon>
+);
+
+const IconCorregir = () => (
+  <Icon size={16}>
+    <polyline points="20 6 9 17 4 12" />
+  </Icon>
+);
+
+const IconActualizar = () => (
+  <Icon>
+    <polyline points="23 4 23 10 17 10" />
+    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+  </Icon>
+);
+
+const IconExcel = () => (
+  <Icon>
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="7 10 12 15 17 10" />
+    <line x1="12" y1="15" x2="12" y2="3" />
+  </Icon>
+);
+
+const IconNotificar = () => (
+  <Icon>
+    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+  </Icon>
+);
+
+const IconCerrar = () => (
+  <Icon>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </Icon>
+);
+
+const IconCheckGrande = ({ size = 18 }) => (
+  <Icon size={size}>
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="8 12 11 15 16 9" />
+  </Icon>
+);
+
+const IconErrorCirculo = ({ size = 18 }) => (
+  <Icon size={size}>
+    <circle cx="12" cy="12" r="10" />
+    <line x1="15" y1="9" x2="9" y2="15" />
+    <line x1="9" y1="9" x2="15" y2="15" />
+  </Icon>
+);
+
+const IconAdvertencia = ({ size = 18 }) => (
+  <Icon size={size}>
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </Icon>
+);
 export default function ObservadosModule() {
   const [expedientes, setExpedientes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -294,8 +364,8 @@ export default function ObservadosModule() {
           borderRadius: '8px',
           border: '2px solid #dc2626'
         }}>
-          <div style={{ fontWeight: 'bold', fontSize: '18px', marginBottom: '10px' }}>
-            ❌ Error al cargar datos
+          <div style={{ fontWeight: 'bold', fontSize: '18px', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <IconErrorCirculo size={22} /> Error al cargar datos
           </div>
           <div style={{ marginBottom: '15px' }}>{error}</div>
           <button
@@ -311,7 +381,7 @@ export default function ObservadosModule() {
               fontWeight: 'bold'
             }}
           >
-            🔄 Reintentar
+             <IconActualizar />Reintentar
           </button>
         </div>
         
@@ -364,9 +434,10 @@ export default function ObservadosModule() {
           maxWidth: '400px'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ fontSize: '20px' }}>
-              {notification.tipo === 'success' ? '✅' : 
-               notification.tipo === 'error' ? '❌' : '⚠️'}
+            <span style={{ display: 'inline-flex' }}>
+              {notification.tipo === 'success' ? <IconCheckGrande size={20} /> :
+              notification.tipo === 'error' ? <IconErrorCirculo size={20} /> :
+              <IconAdvertencia size={20} />}
             </span>
             <div>{notification.mensaje}</div>
           </div>
@@ -402,20 +473,23 @@ export default function ObservadosModule() {
           </div>
           
           <button
-            onClick={fetchExpedientesObservados}
-            style={{
-              padding: '10px 15px',
-              backgroundColor: '#0ea5d7',
-              color: '#ffffff',
-              border: 'none',
-              borderRadius: '6px',
-              cursor: 'pointer',
-              fontSize: '14px',
-              fontWeight: 'bold'
-            }}
-          >
-            Actualizar
-          </button>
+          onClick={fetchExpedientesObservados}
+          style={{
+            padding: '10px 15px',
+            backgroundColor: '#0ea5d7',
+            color: '#ffffff',
+            border: 'none',
+            borderRadius: '6px',
+            cursor: 'pointer',
+            fontSize: '14px',
+            fontWeight: 'bold',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px'
+          }}
+        >
+          <IconActualizar /> Actualizar
+        </button>
         </div>
 
         <div style={{ 
@@ -455,13 +529,16 @@ export default function ObservadosModule() {
             borderRadius: '8px',
             border: proximosVencer > 0 ? '2px solid #f59e0b' : '2px solid #e5e7eb'
           }}>
-            <div style={{ 
-              color: proximosVencer > 0 ? '#92400e' : '#6b7280', 
-              fontSize: '14px', 
+            <div style={{
+              color: proximosVencer > 0 ? '#92400e' : '#6b7280',
+              fontSize: '14px',
               fontWeight: 'bold',
-              marginBottom: '8px'
+              marginBottom: '8px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px'
             }}>
-              ⚠️ Próximos a vencer
+              <IconAdvertencia size={16} /> Próximos a vencer
             </div>
             <div style={{ 
               fontSize: '36px', 
@@ -490,7 +567,9 @@ export default function ObservadosModule() {
             textAlign: 'center', 
             color: '#6b7280' 
           }}>
-            <div style={{ fontSize: '64px', marginBottom: '15px' }}>✅</div>
+            <div style={{ marginBottom: '15px', color: '#10b981', display: 'flex', justifyContent: 'center' }}>
+              <IconCheckGrande size={64} />
+            </div>
             <div style={{ 
               fontSize: '20px', 
               fontWeight: 'bold',
@@ -637,35 +716,41 @@ export default function ObservadosModule() {
                     <td style={{ padding: '15px 12px', textAlign: 'center' }}>
                       <div style={{ display: 'flex', gap: '8px', justifyContent: 'center' }}>
                         <button
-                          onClick={() => handleVerDetalle(exp)}
-                          style={{
-                            padding: '8px 14px',
-                            backgroundColor: '#0ea5d7',
-                            color: '#ffffff',
-                            border: 'none',
-                            borderRadius: '6px',
-                            cursor: 'pointer',
-                            fontSize: '13px',
-                            fontWeight: 'bold'
-                          }}
-                        >
-                          Ver
-                        </button>
-                        <button
-                          onClick={() => handleAbrirCorreccion(exp)}
-                          style={{
-                            padding: '8px 14px',
-                            backgroundColor: '#10b981',
-                            color: '#ffffff',
-                            border: 'none',
-                            borderRadius: '6px',
-                            cursor: 'pointer',
-                            fontSize: '13px',
-                            fontWeight: 'bold'
-                          }}
-                        >
-                          Corregir
-                        </button>
+                            onClick={() => handleVerDetalle(exp)}
+                            style={{
+                              padding: '8px 14px',
+                              backgroundColor: '#0ea5d7',
+                              color: '#ffffff',
+                              border: 'none',
+                              borderRadius: '6px',
+                              cursor: 'pointer',
+                              fontSize: '13px',
+                              fontWeight: 'bold',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '6px'
+                            }}
+                          >
+                            <IconVer /> Ver
+                          </button>
+                          <button
+                            onClick={() => handleAbrirCorreccion(exp)}
+                            style={{
+                              padding: '8px 14px',
+                              backgroundColor: '#10b981',
+                              color: '#ffffff',
+                              border: 'none',
+                              borderRadius: '6px',
+                              cursor: 'pointer',
+                              fontSize: '13px',
+                              fontWeight: 'bold',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '6px'
+                            }}
+                          >
+                            <IconCorregir /> Corregir
+                          </button>
                       </div>
                     </td>
                   </tr>
@@ -695,10 +780,13 @@ export default function ObservadosModule() {
             cursor: expedientes.length === 0 ? 'not-allowed' : 'pointer',
             fontSize: '15px',
             fontWeight: 'bold',
-            boxShadow: expedientes.length > 0 ? '0 2px 4px rgba(0,0,0,0.1)' : 'none'
+            boxShadow: expedientes.length > 0 ? '0 2px 4px rgba(0,0,0,0.1)' : 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px'
           }}
         >
-          Exportar a Excel
+          <IconExcel /> Exportar a Excel
         </button>
 
         <button
@@ -713,10 +801,13 @@ export default function ObservadosModule() {
             cursor: proximosVencer === 0 || sendingNotifications ? 'not-allowed' : 'pointer',
             fontSize: '15px',
             fontWeight: 'bold',
-            boxShadow: proximosVencer > 0 && !sendingNotifications ? '0 2px 4px rgba(0,0,0,0.1)' : 'none'
+            boxShadow: proximosVencer > 0 && !sendingNotifications ? '0 2px 4px rgba(0,0,0,0.1)' : 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px'
           }}
         >
-          {sendingNotifications ? '⏳ Enviando...' : `Notificar Vencimientos (${proximosVencer})`}
+          {sendingNotifications ? '⏳ Enviando...' : <><IconNotificar /> Notificar Vencimientos ({proximosVencer})</>}
         </button>
       </div>
 
@@ -768,20 +859,22 @@ export default function ObservadosModule() {
                 Detalle del Expediente
               </h3>
               <button
-                onClick={() => setShowModal(false)}
+                onClick={() => setShowModal(false)}   // en el modal de corrección: setShowCorrecionModal(false)
+                aria-label="Cerrar"
                 style={{
                   backgroundColor: 'transparent',
                   border: 'none',
-                  fontSize: '28px',
                   cursor: 'pointer',
                   color: '#9ca3af',
-                  lineHeight: '1',
                   padding: '0',
                   width: '32px',
-                  height: '32px'
+                  height: '32px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
                 }}
               >
-                ×
+                <IconCerrar />
               </button>
             </div>
 
@@ -912,21 +1005,25 @@ export default function ObservadosModule() {
             </div>
 
             <button
-              onClick={() => setShowModal(false)}
-              style={{
-                width: '100%',
-                padding: '14px',
-                backgroundColor: '#083f8f',
-                color: '#ffffff',
-                border: 'none',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                fontSize: '15px',
-                fontWeight: 'bold'
-              }}
-            >
-              Cerrar
-            </button>
+            onClick={() => setShowModal(false)}
+            style={{
+              width: '100%',
+              padding: '14px',
+              backgroundColor: '#083f8f',
+              color: '#ffffff',
+              border: 'none',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              fontSize: '15px',
+              fontWeight: 'bold',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px'
+            }}
+          >
+            <IconCerrar /> Cerrar
+          </button>
           </div>
         </div>
       )}
@@ -1056,10 +1153,14 @@ export default function ObservadosModule() {
                   borderRadius: '8px',
                   cursor: 'pointer',
                   fontSize: '15px',
-                  fontWeight: 'bold'
+                  fontWeight: 'bold',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px'
                 }}
               >
-                Cancelar
+                <IconCerrar /> Cancelar
               </button>
               <button
                 onClick={handleCorregirExpediente}
@@ -1072,10 +1173,14 @@ export default function ObservadosModule() {
                   borderRadius: '8px',
                   cursor: 'pointer',
                   fontSize: '15px',
-                  fontWeight: 'bold'
+                  fontWeight: 'bold',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px'
                 }}
               >
-                Confirmar Corrección
+                <IconCorregir /> Confirmar Corrección
               </button>
             </div>
           </div>
