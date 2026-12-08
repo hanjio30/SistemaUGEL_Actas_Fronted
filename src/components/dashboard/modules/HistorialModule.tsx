@@ -298,7 +298,6 @@ export default function HistorialModule() {
               <input
                 type="text"
                 placeholder="Buscar por N° o código..."
-                ...
               />
             </div>
 
