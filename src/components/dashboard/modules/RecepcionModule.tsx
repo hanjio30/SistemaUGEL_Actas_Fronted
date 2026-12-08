@@ -67,6 +67,67 @@ const esFeriado = (fecha) => {
 
   return clave === aClave(juevesSanto) || clave === aClave(viernesSanto);
 };
+const Icon = ({ children, size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {children}
+  </svg>
+);
+
+const IconBuscar = () => (
+  <Icon>
+    <circle cx="11" cy="11" r="8" />
+    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+  </Icon>
+);
+
+const IconNuevo = () => (
+  <Icon>
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <line x1="19" y1="8" x2="19" y2="14" />
+    <line x1="22" y1="11" x2="16" y2="11" />
+  </Icon>
+);
+
+const IconCancelar = () => (
+  <Icon>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </Icon>
+);
+
+const IconCheck = () => (
+  <Icon>
+    <polyline points="20 6 9 17 4 12" />
+  </Icon>
+);
+
+const IconGuardar = () => (
+  <Icon>
+    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+    <polyline points="17 21 17 13 7 13 7 21" />
+    <polyline points="7 3 7 8 15 8" />
+  </Icon>
+);
+
+const IconRegistrar = () => (
+  <Icon>
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <polyline points="14 2 14 8 20 8" />
+    <line x1="12" y1="18" x2="12" y2="12" />
+    <line x1="9" y1="15" x2="15" y2="15" />
+  </Icon>
+);
+
+const IconImprimir = () => (
+  <Icon>
+    <polyline points="6 9 6 2 18 2 18 9" />
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+    <rect x="6" y="14" width="12" height="8" />
+  </Icon>
+);
+
 
 export default function RecepcionModule() {
   // Estados principales
@@ -524,23 +585,24 @@ const expediente = await expedienteResponse.json();
                       onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
                     />
                     <button
-                      onClick={buscarSolicitante}
-                      disabled={loading}
-                      style={{ padding: '11px 18px', backgroundColor: '#0ea5d7', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(14, 165, 215, 0.2)' }}
-                      onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#0c93c1')}
-                      onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#0ea5d7')}
-                    >
-                      {loading ? '⏳' : 'Buscar'}
-                    </button>
-                    <button
-                      onClick={abrirModalNuevo}
-                      disabled={loading}
-                      style={{ padding: '11px 18px', backgroundColor: '#254e8d', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)' }}
-                      onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#083f8f')}
-                      onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#254e8d')}
-                    >
-                      Nuevo
-                    </button>
+                    onClick={buscarSolicitante}
+                    disabled={loading}
+                    style={{ padding: '11px 18px', backgroundColor: '#0ea5d7', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(14, 165, 215, 0.2)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                    onMouseOver={(e) => !loading && (e.currentTarget.style.backgroundColor = '#0c93c1')}
+                    onMouseOut={(e) => !loading && (e.currentTarget.style.backgroundColor = '#0ea5d7')}
+                  >
+                    {loading ? '⏳' : <><IconBuscar /> Buscar</>}
+                  </button>
+
+                  <button
+                    onClick={abrirModalNuevo}
+                    disabled={loading}
+                    style={{ padding: '11px 18px', backgroundColor: '#254e8d', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                    onMouseOver={(e) => !loading && (e.currentTarget.style.backgroundColor = '#083f8f')}
+                    onMouseOut={(e) => !loading && (e.currentTarget.style.backgroundColor = '#254e8d')}
+                  >
+                    <IconNuevo /> Nuevo
+                  </button>
                   </div>
                 </div>
                 <div>
@@ -617,23 +679,24 @@ const expediente = await expedienteResponse.json();
                       onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
                     />
                     <button
-                      onClick={buscarSolicitante}
-                      disabled={loading}
-                      style={{ padding: '11px 18px', backgroundColor: '#0ea5d7', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(14, 165, 215, 0.2)' }}
-                      onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#0c93c1')}
-                      onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#0ea5d7')}
-                    >
-                      {loading ? '⏳' : 'Buscar'}
-                    </button>
-                    <button
-                      onClick={abrirModalNuevo}
-                      disabled={loading}
-                      style={{ padding: '11px 18px', backgroundColor: '#254e8d', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)' }}
-                      onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#083f8f')}
-                      onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#254e8d')}
-                    >
-                      Nuevo
-                    </button>
+                    onClick={buscarSolicitante}
+                    disabled={loading}
+                    style={{ padding: '11px 18px', backgroundColor: '#0ea5d7', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(14, 165, 215, 0.2)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                    onMouseOver={(e) => !loading && (e.currentTarget.style.backgroundColor = '#0c93c1')}
+                    onMouseOut={(e) => !loading && (e.currentTarget.style.backgroundColor = '#0ea5d7')}
+                  >
+                    {loading ? '⏳' : <><IconBuscar /> Buscar</>}
+                  </button>
+
+                  <button
+                    onClick={abrirModalNuevo}
+                    disabled={loading}
+                    style={{ padding: '11px 18px', backgroundColor: '#254e8d', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', whiteSpace: 'nowrap', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                    onMouseOver={(e) => !loading && (e.currentTarget.style.backgroundColor = '#083f8f')}
+                    onMouseOut={(e) => !loading && (e.currentTarget.style.backgroundColor = '#254e8d')}
+                  >
+                    <IconNuevo /> Nuevo
+                  </button>
                   </div>
                 </div>
                 <div>
@@ -787,22 +850,23 @@ const expediente = await expedienteResponse.json();
         {/* Botones de Acción */}
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '32px', paddingTop: '24px', borderTop: '2px solid #e2e8f0' }}>
           <button
-            onClick={limpiarFormulario}
-            style={{ padding: '13px 28px', backgroundColor: '#64748b', color: '#ffffff', border: 'none', borderRadius: '10px', cursor: 'pointer', fontSize: '15px', fontWeight: '600', transition: 'all 0.2s', boxShadow: '0 2px 4px rgba(100, 116, 139, 0.2)' }}
-            onMouseOver={(e) => e.target.style.backgroundColor = '#475569'}
-            onMouseOut={(e) => e.target.style.backgroundColor = '#64748b'}
-          >
-            Cancelar
-          </button>
-          <button
-            onClick={registrarExpediente}
-            disabled={loading}
-            style={{ padding: '13px 32px', background: loading ? '#9ca3af' : 'linear-gradient(135deg, #254e8d 0%, #083f8f 100%)', color: '#ffffff', border: 'none', borderRadius: '10px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '15px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '10px', transition: 'all 0.2s', boxShadow: loading ? 'none' : '0 4px 6px rgba(16, 185, 129, 0.3)', letterSpacing: '0.3px' }}
-            onMouseOver={(e) => !loading && (e.target.style.transform = 'translateY(-2px)')}
-            onMouseOut={(e) => !loading && (e.target.style.transform = 'translateY(0)')}
-          >
-            {loading ? 'REGISTRANDO...' : 'REGISTRAR EXPEDIENTE'}
-          </button>
+          onClick={limpiarFormulario}
+          style={{ padding: '13px 28px', backgroundColor: '#64748b', color: '#ffffff', border: 'none', borderRadius: '10px', cursor: 'pointer', fontSize: '15px', fontWeight: '600', transition: 'all 0.2s', boxShadow: '0 2px 4px rgba(100, 116, 139, 0.2)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+          onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#475569'}
+          onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#64748b'}
+        >
+          <IconCancelar /> Cancelar
+        </button>
+
+        <button
+          onClick={registrarExpediente}
+          disabled={loading}
+          style={{ padding: '13px 32px', background: loading ? '#9ca3af' : 'linear-gradient(135deg, #254e8d 0%, #083f8f 100%)', color: '#ffffff', border: 'none', borderRadius: '10px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '15px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '10px', transition: 'all 0.2s', boxShadow: loading ? 'none' : '0 4px 6px rgba(16, 185, 129, 0.3)', letterSpacing: '0.3px' }}
+          onMouseOver={(e) => !loading && (e.currentTarget.style.transform = 'translateY(-2px)')}
+          onMouseOut={(e) => !loading && (e.currentTarget.style.transform = 'translateY(0)')}
+        >
+          {loading ? 'REGISTRANDO...' : <><IconRegistrar /> REGISTRAR EXPEDIENTE</>}
+        </button>
         </div>
       </div>
 
@@ -883,21 +947,22 @@ const expediente = await expedienteResponse.json();
 
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
               <button
-                onClick={() => setMostrarModalNuevo(false)}
-                disabled={loading}
-                style={{ padding: '12px 24px', backgroundColor: '#e2e8f0', color: '#475569', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s' }}
-                onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#cbd5e1')}
-                onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#e2e8f0')}
-              >
-                Cancelar
-              </button>
-              <button
-                onClick={guardarNuevoSolicitante}
-                disabled={loading}
-                style={{ padding: '12px 28px', background: loading ? '#9ca3af' : 'linear-gradient(135deg, #254e8d 0%, #083f8f 100%)', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '700', transition: 'all 0.2s', boxShadow: loading ? 'none' : '0 4px 6px rgba(16, 185, 129, 0.3)' }}
-              >
-                {loading ? '⏳ Guardando...' : 'Guardar'}
-              </button>
+              onClick={() => setMostrarModalNuevo(false)}
+              disabled={loading}
+              style={{ padding: '12px 24px', backgroundColor: '#e2e8f0', color: '#475569', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '600', transition: 'all 0.2s', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+              onMouseOver={(e) => !loading && (e.currentTarget.style.backgroundColor = '#cbd5e1')}
+              onMouseOut={(e) => !loading && (e.currentTarget.style.backgroundColor = '#e2e8f0')}
+            >
+              <IconCancelar /> Cancelar
+            </button>
+
+            <button
+              onClick={guardarNuevoSolicitante}
+              disabled={loading}
+              style={{ padding: '12px 28px', background: loading ? '#9ca3af' : 'linear-gradient(135deg, #254e8d 0%, #083f8f 100%)', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: '700', transition: 'all 0.2s', boxShadow: loading ? 'none' : '0 4px 6px rgba(16, 185, 129, 0.3)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+            >
+              {loading ? '⏳ Guardando...' : <><IconGuardar /> Guardar</>}
+            </button>
             </div>
           </div>
         </div>
@@ -942,27 +1007,28 @@ const expediente = await expedienteResponse.json();
 
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
               <button
-                onClick={imprimirCargo}
-                style={{ padding: '14px 24px', backgroundColor: '#083f8f', color: '#ffffff', border: 'none', borderRadius: '10px', cursor: 'pointer', fontSize: '15px', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '10px', transition: 'all 0.2s', boxShadow: '0 4px 6px rgba(8, 63, 143, 0.3)' }}
-                onMouseOver={(e) => {
-                  e.target.style.backgroundColor = '#062f6b';
-                  e.target.style.transform = 'translateY(-2px)';
-                }}
-                onMouseOut={(e) => {
-                  e.target.style.backgroundColor = '#083f8f';
-                  e.target.style.transform = 'translateY(0)';
-                }}
-              >
-                IMPRIMIR CARGO
-              </button>
-              <button
-                onClick={cerrarConfirmacion}
-                style={{ padding: '14px 32px', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff', border: 'none', borderRadius: '10px', cursor: 'pointer', fontSize: '15px', fontWeight: '700', transition: 'all 0.2s', boxShadow: '0 4px 6px rgba(16, 185, 129, 0.3)' }}
-                onMouseOver={(e) => e.target.style.transform = 'translateY(-2px)'}
-                onMouseOut={(e) => e.target.style.transform = 'translateY(0)'}
-              >
-                ACEPTAR
-              </button>
+              onClick={imprimirCargo}
+              style={{ padding: '14px 24px', backgroundColor: '#083f8f', color: '#ffffff', border: 'none', borderRadius: '10px', cursor: 'pointer', fontSize: '15px', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '10px', transition: 'all 0.2s', boxShadow: '0 4px 6px rgba(8, 63, 143, 0.3)' }}
+              onMouseOver={(e) => {
+                e.currentTarget.style.backgroundColor = '#062f6b';
+                e.currentTarget.style.transform = 'translateY(-2px)';
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.backgroundColor = '#083f8f';
+                e.currentTarget.style.transform = 'translateY(0)';
+              }}
+            >
+              <IconImprimir /> IMPRIMIR CARGO
+            </button>
+
+            <button
+              onClick={cerrarConfirmacion}
+              style={{ padding: '14px 32px', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff', border: 'none', borderRadius: '10px', cursor: 'pointer', fontSize: '15px', fontWeight: '700', transition: 'all 0.2s', boxShadow: '0 4px 6px rgba(16, 185, 129, 0.3)', display: 'flex', alignItems: 'center', gap: '10px' }}
+              onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
+              onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+            >
+              <IconCheck /> ACEPTAR
+            </button>
             </div>
           </div>
         </div>
