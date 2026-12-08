@@ -284,7 +284,7 @@ export default function UsuariosModule() {
         throw new Error(data.message || 'Error al guardar usuario');
       }
 
-      setSuccess(editingUser ? '✅ Usuario actualizado exitosamente' : '✅ Usuario creado exitosamente');
+      setSuccess(editingUser ? 'Usuario actualizado exitosamente' : 'Usuario creado exitosamente');
       cerrarModal();
       cargarUsuarios();
       cargarEstadisticas();
@@ -317,7 +317,7 @@ export default function UsuariosModule() {
         throw new Error(data.message || 'Error al cambiar estado');
       }
 
-      setSuccess(`✅ Usuario ${nuevoEstado.toLowerCase()} exitosamente`);
+      setSuccess(`Usuario ${nuevoEstado.toLowerCase()} exitosamente`);
       cargarUsuarios();
       cargarEstadisticas();
     } catch (err) {
@@ -344,7 +344,7 @@ export default function UsuariosModule() {
         throw new Error(data.message || 'Error al eliminar usuario');
       }
 
-      setSuccess('✅ Usuario eliminado exitosamente');
+      setSuccess('Usuario eliminado exitosamente');
       cargarUsuarios();
       cargarEstadisticas();
     } catch (err) {
@@ -398,7 +398,7 @@ export default function UsuariosModule() {
             onMouseOver={(e) => e.target.style.backgroundColor = '#0ea5d7'}
             onMouseOut={(e) => e.target.style.backgroundColor = '#083f8f'}
           >
-            ➕ Nuevo Usuario
+            Nuevo Usuario
           </button>
         </div>
 
@@ -550,8 +550,8 @@ export default function UsuariosModule() {
             }}
           >
             <option value="Todos">Todos los estados</option>
-            <option value="Activo">✅ Activos</option>
-            <option value="Inactivo">❌ Inactivos</option>
+            <option value="Activo">Activos</option>
+            <option value="Inactivo">Inactivos</option>
           </select>
         </div>
         <div>
@@ -568,8 +568,8 @@ export default function UsuariosModule() {
             }}
           >
             <option value="Todos">Todos los roles</option>
-            <option value="Administrador">👑 Administradores</option>
-            <option value="Colaborador">👤 Colaboradores</option>
+            <option value="Administrador">Administradores</option>
+            <option value="Colaborador">Colaboradores</option>
           </select>
         </div>
       </div>
@@ -714,11 +714,11 @@ export default function UsuariosModule() {
                       </td>
                       <td style={{ padding: '16px' }}>
                         <div style={{ fontSize: '13px', color: '#374151' }}>
-                          📧 {usuario.correo}
+                          {usuario.correo}
                         </div>
                         {usuario.telefono && (
                           <div style={{ fontSize: '13px', color: '#6b7280', marginTop: '4px' }}>
-                            📱 {usuario.telefono}
+                            {usuario.telefono}
                           </div>
                         )}
                       </td>
@@ -732,7 +732,7 @@ export default function UsuariosModule() {
                           color: usuario.rol === 'Administrador' ? '#78350f' : '#1e40af',
                           display: 'inline-block'
                         }}>
-                          {usuario.rol === 'Administrador' ? '👑 ' : '👤 '}
+                          {usuario.rol === 'Administrador' ? ' ' : ' '}
                           {usuario.rol}
                         </span>
                       </td>
@@ -746,7 +746,7 @@ export default function UsuariosModule() {
                           color: usuario.estado === 'Activo' ? '#065f46' : '#7f1d1d',
                           display: 'inline-block'
                         }}>
-                          {usuario.estado === 'Activo' ? '✅ ' : '❌ '}
+                          {usuario.estado === 'Activo' ? '' : ''}
                           {usuario.estado}
                         </span>
                       </td>
@@ -1166,7 +1166,7 @@ export default function UsuariosModule() {
                           fontWeight: formData.rol === 'Administrador' ? '700' : '400',
                           fontSize: '13px'
                         }}>
-                          👑 Administrador
+                          Administrador
                         </span>
                       </label>
                       <label style={{ 
@@ -1193,7 +1193,7 @@ export default function UsuariosModule() {
                           fontWeight: formData.rol === 'Colaborador' ? '700' : '400',
                           fontSize: '13px'
                         }}>
-                          👤 Colaborador
+                          Colaborador
                         </span>
                       </label>
                     </div>
@@ -1235,7 +1235,7 @@ export default function UsuariosModule() {
                           fontWeight: formData.estado === 'Activo' ? '700' : '400',
                           fontSize: '13px'
                         }}>
-                          ✅ Activo
+                          Activo
                         </span>
                       </label>
                       <label style={{ 
@@ -1262,7 +1262,7 @@ export default function UsuariosModule() {
                           fontWeight: formData.estado === 'Inactivo' ? '700' : '400',
                           fontSize: '13px'
                         }}>
-                          ❌ Inactivo
+                          Inactivo
                         </span>
                       </label>
                     </div>
