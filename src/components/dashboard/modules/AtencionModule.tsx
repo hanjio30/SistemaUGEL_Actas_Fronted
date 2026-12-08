@@ -321,7 +321,7 @@ export default function AtencionModule() {
               transition: 'all 0.2s'
             }}
           >
-            ✅ Entregados
+            ⚪ Entregados
           </button>
         </div>
       </div>
@@ -455,7 +455,7 @@ export default function AtencionModule() {
                     fontWeight: '600',
                     textAlign: 'center'
                   }}>
-                    {esEntregado ? '✅ Expediente Entregado' : '🟢 Listo para Entrega'}
+                    {esEntregado ? '⚪ Expediente Entregado' : '🟢 Listo para Entrega'}
                   </div>
                 )}
               </div>

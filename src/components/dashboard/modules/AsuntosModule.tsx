@@ -297,7 +297,6 @@ export default function AsuntosModule() {
             gap: '12px',
             marginBottom: '8px'
           }}>
-            <span style={{ fontSize: '28px' }}>📋</span>
             <h1 style={{
               fontSize: '28px',
               fontWeight: '700',

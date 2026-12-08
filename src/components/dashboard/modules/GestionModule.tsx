@@ -2,6 +2,44 @@
 import { useState, useEffect } from 'preact/hooks';
 
 import { contarDiasHabiles } from '../../../utils/diasHabiles';
+const Icon = ({ children, size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {children}
+  </svg>
+);
+
+const IconVer = () => (
+  <Icon>
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+    <circle cx="12" cy="12" r="3" />
+  </Icon>
+);
+
+const IconEditar = () => (
+  <Icon>
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+  </Icon>
+);
+
+const IconEliminar = () => (
+  <Icon>
+    <polyline points="3 6 5 6 21 6" />
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+    <path d="M10 11v6" />
+    <path d="M14 11v6" />
+    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+  </Icon>
+);
+
+const IconImprimir = () => (
+  <Icon>
+    <polyline points="6 9 6 2 18 2 18 9" />
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+    <rect x="6" y="14" width="12" height="8" />
+  </Icon>
+);
 
 export default function GestionModule() {
   const [expedientes, setExpedientes] = useState([]);
@@ -664,23 +702,26 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                         </td>
                         <td style={{ padding: '16px', textAlign: 'center' }}>
                           <button
-                            onClick={() => verDetalleExpediente(exp.id_expediente)}
-                            style={{
-                              padding: '8px 16px',
-                              backgroundColor: colores.secundario,
-                              color: colores.blanco,
-                              border: 'none',
-                              borderRadius: '6px',
-                              cursor: 'pointer',
-                              fontSize: '14px',
-                              fontWeight: '500',
-                              transition: 'background-color 0.2s'
-                            }}
-                            onMouseOver={(e) => e.target.style.backgroundColor = colores.primario}
-                            onMouseOut={(e) => e.target.style.backgroundColor = colores.secundario}
-                          >
-                            Visualizar
-                          </button>
+                          onClick={() => verDetalleExpediente(exp.id_expediente)}
+                          title="Visualizar expediente"
+                          aria-label="Visualizar expediente"
+                          style={{
+                            padding: '8px 12px',
+                            backgroundColor: colores.secundario,
+                            color: colores.blanco,
+                            border: 'none',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            transition: 'background-color 0.2s'
+                          }}
+                          onMouseOver={(e) => e.currentTarget.style.backgroundColor = colores.primario}
+                          onMouseOut={(e) => e.currentTarget.style.backgroundColor = colores.secundario}
+                        >
+                          <IconVer />
+                        </button>
                         </td>
                       </tr>
                     );
@@ -1187,57 +1228,68 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                 <>
                   <button
                     onClick={editarExpediente}
+                    title="Editar expediente"
+                    aria-label="Editar expediente"
                     style={{
-                      padding: '12px 24px',
+                      width: '44px', height: '44px',
                       backgroundColor: colores.secundario,
                       color: colores.blanco,
                       border: 'none',
                       borderRadius: '8px',
                       cursor: 'pointer',
-                      fontSize: '14px',
-                      fontWeight: '500',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
                       transition: 'background-color 0.2s'
                     }}
-                    onMouseOver={(e) => e.target.style.backgroundColor = colores.primario}
-                    onMouseOut={(e) => e.target.style.backgroundColor = colores.secundario}
+                    onMouseOver={(e) => e.currentTarget.style.backgroundColor = colores.primario}
+                    onMouseOut={(e) => e.currentTarget.style.backgroundColor = colores.secundario}
                   >
-                    Editar Expediente
+                    <IconEditar />
                   </button>
+
                   <button
                     onClick={borrarExpediente}
+                    title="Borrar expediente"
+                    aria-label="Borrar expediente"
                     style={{
-                      padding: '12px 24px',
+                      width: '44px', height: '44px',
                       backgroundColor: colores.error,
                       color: colores.blanco,
                       border: 'none',
                       borderRadius: '8px',
                       cursor: 'pointer',
-                      fontSize: '14px',
-                      fontWeight: '500',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
                       transition: 'opacity 0.2s'
                     }}
-                    onMouseOver={(e) => e.target.style.opacity = '0.8'}
-                    onMouseOut={(e) => e.target.style.opacity = '1'}
+                    onMouseOver={(e) => e.currentTarget.style.opacity = '0.8'}
+                    onMouseOut={(e) => e.currentTarget.style.opacity = '1'}
                   >
-                    Borrar Expediente
+                    <IconEliminar />
                   </button>
+
                   <button
                     onClick={imprimirExpediente}
+                    title="Imprimir expediente"
+                    aria-label="Imprimir expediente"
                     style={{
-                      padding: '12px 24px',
+                      width: '44px', height: '44px',
                       backgroundColor: colores.blanco,
                       color: colores.texto,
                       border: `2px solid ${colores.fondo}`,
                       borderRadius: '8px',
                       cursor: 'pointer',
-                      fontSize: '14px',
-                      fontWeight: '500',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
                       transition: 'border-color 0.2s'
                     }}
-                    onMouseOver={(e) => e.target.style.borderColor = colores.texto}
-                    onMouseOut={(e) => e.target.style.borderColor = colores.fondo}
+                    onMouseOver={(e) => e.currentTarget.style.borderColor = colores.texto}
+                    onMouseOut={(e) => e.currentTarget.style.borderColor = colores.fondo}
                   >
-                    Imprimir
+                    <IconImprimir />
                   </button>
                 </>
               )}
