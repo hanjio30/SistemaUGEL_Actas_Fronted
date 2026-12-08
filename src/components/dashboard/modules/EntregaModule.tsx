@@ -626,7 +626,7 @@ export default function EntregaModule() {
                 <div style={{ marginBottom: '8px' }}>
                   <div style={{ border: '2px dashed #6b7280', padding: '8px', display: 'inline-block', borderRadius: '4px' }}>
                     <p style={{ margin: '0', color: '#6b7280', fontSize: '10px', fontWeight: '600' }}>
-                      [                   ]
+                                                           
                     </p>
                   </div>
                 </div>
