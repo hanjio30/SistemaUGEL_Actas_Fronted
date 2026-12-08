@@ -30,6 +30,37 @@ const IconGuardar = () => (
     <polyline points="7 3 7 8 15 8" />
   </Icon>
 );
+
+const IconDentroPlazo = () => (
+  <Icon size={16}>
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="8 12 11 15 16 9" />
+  </Icon>
+);
+
+const IconCercaLimite = () => (
+  <Icon size={16}>
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </Icon>
+);
+
+const IconUrgente = () => (
+  <Icon size={16}>
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="12 6 12 12 16 14" />
+  </Icon>
+);
+
+const IconVencido = () => (
+  <Icon size={16}>
+    <circle cx="12" cy="12" r="10" />
+    <line x1="15" y1="9" x2="9" y2="15" />
+    <line x1="9" y1="9" x2="15" y2="15" />
+  </Icon>
+);
+
 const API_BASE = 'https://sistemaugel-actas-backend.onrender.com/api';
 
 export default function AtencionModule() {
@@ -123,10 +154,10 @@ export default function AtencionModule() {
   };
 
   const obtenerAlerta = (dias) => {
-    if (dias <= 5) return { emoji: '✅', texto: 'Dentro del plazo', color: '#10b981' };
-    if (dias <= 8) return { emoji: '⚠️', texto: 'Cerca del límite', color: '#f59e0b' };
-    if (dias <= 10) return { emoji: '🔥', texto: 'Urgente', color: '#dc2626' };
-    return { emoji: '❌', texto: 'VENCIDO', color: '#dc2626' };
+  if (dias <= 5) return { icono: <IconDentroPlazo />, texto: 'Dentro del plazo', color: '#10b981' };
+  if (dias <= 8) return { icono: <IconCercaLimite />, texto: 'Cerca del límite', color: '#f59e0b' };
+  if (dias <= 10) return { icono: <IconUrgente />, texto: 'Urgente', color: '#dc2626' };
+  return { icono: <IconVencido />, texto: 'VENCIDO', color: '#dc2626' };
   };
 
   const abrirModalAtencion = (expediente) => {
@@ -432,8 +463,8 @@ export default function AtencionModule() {
                   {!esEntregado && (
                     <div>
                       <p style={{ fontSize: '12px', color: '#6b7280', marginBottom: '2px' }}>Días Transcurridos</p>
-                      <p style={{ fontSize: '14px', fontWeight: 'bold', color: alerta.color }}>
-                        {alerta.emoji} {dias} de 10 días - {alerta.texto}
+                      <p style={{ fontSize: '14px', fontWeight: 'bold', color: alerta.color, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        {alerta.icono} {dias} de 10 días - {alerta.texto}
                       </p>
                     </div>
                   )}
@@ -548,9 +579,11 @@ export default function AtencionModule() {
                     borderLeft: `4px solid ${obtenerAlerta(calcularDias(expedienteSeleccionado.fecha_recepcion)).color}`
                   }}
                 >
-                  <p style={{ fontSize: '14px', fontWeight: '600', color: '#78350f' }}>
-                    Días transcurridos: {calcularDias(expedienteSeleccionado.fecha_recepcion)} de 10{' '}
-                    {obtenerAlerta(calcularDias(expedienteSeleccionado.fecha_recepcion)).emoji}
+                  <p style={{ fontSize: '14px', fontWeight: '600', color: '#78350f', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    Días transcurridos: {calcularDias(expedienteSeleccionado.fecha_recepcion)} de 10
+                    <span style={{ color: obtenerAlerta(calcularDias(expedienteSeleccionado.fecha_recepcion)).color, display: 'inline-flex' }}>
+                      {obtenerAlerta(calcularDias(expedienteSeleccionado.fecha_recepcion)).icono}
+                    </span>
                   </p>
                   <p style={{ fontSize: '12px', color: '#92400e', marginTop: '4px' }}>
                     {obtenerAlerta(calcularDias(expedienteSeleccionado.fecha_recepcion)).texto}
