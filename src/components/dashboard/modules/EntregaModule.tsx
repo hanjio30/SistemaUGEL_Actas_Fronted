@@ -1,7 +1,94 @@
 /** @jsxImportSource preact */
 import { useState, useEffect } from 'preact/hooks';
 import { contarDiasHabiles } from '../../../utils/diasHabiles';
+const Icon = ({ children, size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {children}
+  </svg>
+);
 
+const IconBuscar = () => (
+  <Icon>
+    <circle cx="11" cy="11" r="8" />
+    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+  </Icon>
+);
+
+const IconImprimir = () => (
+  <Icon>
+    <polyline points="6 9 6 2 18 2 18 9" />
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+    <rect x="6" y="14" width="12" height="8" />
+  </Icon>
+);
+
+const IconNuevo = () => (
+  <Icon>
+    <line x1="12" y1="5" x2="12" y2="19" />
+    <line x1="5" y1="12" x2="19" y2="12" />
+  </Icon>
+);
+
+const IconCancelar = () => (
+  <Icon>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </Icon>
+);
+
+const IconRegistrar = () => (
+  <Icon>
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <polyline points="14 2 14 8 20 8" />
+    <polyline points="9 15 11 17 15 13" />
+  </Icon>
+);
+
+const IconCheckCirculo = ({ size = 18 }) => (
+  <Icon size={size}>
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="8 12 11 15 16 9" />
+  </Icon>
+);
+
+const IconErrorCirculo = ({ size = 18 }) => (
+  <Icon size={size}>
+    <circle cx="12" cy="12" r="10" />
+    <line x1="15" y1="9" x2="9" y2="15" />
+    <line x1="9" y1="9" x2="15" y2="15" />
+  </Icon>
+);
+
+const IconUsuario = ({ size = 18 }) => (
+  <Icon size={size}>
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+    <circle cx="12" cy="7" r="4" />
+  </Icon>
+);
+
+const IconUsuarios = ({ size = 18 }) => (
+  <Icon size={size}>
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </Icon>
+);
+
+const IconCaja = ({ size = 64 }) => (
+  <Icon size={size}>
+    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+    <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+    <line x1="12" y1="22.08" x2="12" y2="12" />
+  </Icon>
+);
+
+const IconCarpeta = ({ size = 14 }) => (
+  <Icon size={size}>
+    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+  </Icon>
+);
 export default function EntregaModule() {
   const [searchValue, setSearchValue] = useState('');
   const [expediente, setExpediente] = useState(null);
@@ -555,48 +642,61 @@ export default function EntregaModule() {
             {/* Nota de copias */}
             <div className="no-print" style={{ textAlign: 'center', fontSize: '12px', color: '#6b7280', marginBottom: '20px', fontStyle: 'italic' }}>
               <p style={{ margin: '5px 0' }}>Consejo: Imprima dos copias</p>
-              <p style={{ margin: '5px 0' }}>✅ Una copia para el solicitante | 📁 Una copia para archivo UGEL</p>
+              <p style={{ margin: '5px 0', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                <span style={{ color: '#10b981', display: 'inline-flex' }}><IconCheckCirculo size={14} /></span>
+                Una copia para el solicitante
+                <span style={{ margin: '0 6px' }}>|</span>
+                <span style={{ display: 'inline-flex' }}><IconCarpeta /></span>
+                Una copia para archivo UGEL
+              </p>
             </div>
 
             {/* Botones de acción */}
             <div className="no-print" style={{ display: 'flex', gap: '10px', justifyContent: 'center', marginTop: '20px' }}>
               <button
                 onClick={imprimirVoucher}
-                style={{ 
-                  padding: '12px 24px', 
-                  backgroundColor: '#083f8f', 
-                  color: '#ffffff', 
-                  border: 'none', 
-                  borderRadius: '6px', 
-                  cursor: 'pointer', 
+                style={{
+                  padding: '12px 24px',
+                  backgroundColor: '#083f8f',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '6px',
+                  cursor: 'pointer',
                   fontWeight: 'bold',
                   fontSize: '14px',
                   boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-                  transition: 'all 0.3s'
+                  transition: 'all 0.3s',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px'
                 }}
-                onMouseOver={(e) => e.target.style.backgroundColor = '#062b66'}
-                onMouseOut={(e) => e.target.style.backgroundColor = '#083f8f'}
+                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#062b66'}
+                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#083f8f'}
               >
-                Imprimir Cargo
+                <IconImprimir /> Imprimir Cargo
               </button>
+
               <button
                 onClick={reiniciar}
-                style={{ 
-                  padding: '12px 24px', 
-                  backgroundColor: '#10b981', 
-                  color: '#ffffff', 
-                  border: 'none', 
-                  borderRadius: '6px', 
-                  cursor: 'pointer', 
+                style={{
+                  padding: '12px 24px',
+                  backgroundColor: '#10b981',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '6px',
+                  cursor: 'pointer',
                   fontWeight: 'bold',
                   fontSize: '14px',
                   boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-                  transition: 'all 0.3s'
+                  transition: 'all 0.3s',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px'
                 }}
-                onMouseOver={(e) => e.target.style.backgroundColor = '#059669'}
-                onMouseOut={(e) => e.target.style.backgroundColor = '#10b981'}
+                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#059669'}
+                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#10b981'}
               >
-                Nueva Entrega
+                <IconNuevo /> Nueva Entrega
               </button>
             </div>
           </div>
@@ -629,37 +729,15 @@ export default function EntregaModule() {
         </div>
 
         {/* Mensajes de error y éxito */}
-        {error && (
-          <div style={{ 
-            padding: '15px', 
-            backgroundColor: '#fee2e2', 
-            border: '2px solid #dc2626', 
-            borderRadius: '6px', 
-            marginBottom: '20px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px'
-          }}>
-            <span style={{ fontSize: '20px' }}>❌</span>
-            <p style={{ color: '#dc2626', margin: 0, fontWeight: '600', flex: 1 }}>{error}</p>
-          </div>
-        )}
+        {/* Error */}
+        <span style={{ color: '#dc2626', display: 'inline-flex' }}>
+          <IconErrorCirculo size={22} />
+        </span>
 
-        {successMessage && (
-          <div style={{ 
-            padding: '15px', 
-            backgroundColor: '#d1fae5', 
-            border: '2px solid #10b981', 
-            borderRadius: '6px', 
-            marginBottom: '20px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px'
-          }}>
-            <span style={{ fontSize: '20px' }}>✅</span>
-            <p style={{ color: '#047857', margin: 0, fontWeight: '600', flex: 1 }}>{successMessage}</p>
-          </div>
-        )}
+        {/* Éxito */}
+        <span style={{ color: '#10b981', display: 'inline-flex' }}>
+          <IconCheckCirculo size={22} />
+        </span>
 
         {/* Búsqueda mejorada */}
         <div style={{ marginBottom: '30px', backgroundColor: '#f9fafb', padding: '20px', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
@@ -690,22 +768,26 @@ export default function EntregaModule() {
             <button
               onClick={buscarExpediente}
               disabled={loading}
-              style={{ 
-                padding: '12px 24px', 
-                backgroundColor: loading ? '#9ca3af' : '#083f8f', 
-                color: '#ffffff', 
-                border: 'none', 
-                borderRadius: '6px', 
-                cursor: loading ? 'not-allowed' : 'pointer', 
+              style={{
+                padding: '12px 24px',
+                backgroundColor: loading ? '#9ca3af' : '#083f8f',
+                color: '#ffffff',
+                border: 'none',
+                borderRadius: '6px',
+                cursor: loading ? 'not-allowed' : 'pointer',
                 fontWeight: 'bold',
                 fontSize: '14px',
                 minWidth: '120px',
-                transition: 'background-color 0.3s'
+                transition: 'background-color 0.3s',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px'
               }}
-              onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#062b66')}
-              onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#083f8f')}
+              onMouseOver={(e) => !loading && (e.currentTarget.style.backgroundColor = '#062b66')}
+              onMouseOut={(e) => !loading && (e.currentTarget.style.backgroundColor = '#083f8f')}
             >
-              {loading ? 'Buscando...' : 'Buscar'}
+              {loading ? 'Buscando...' : <><IconBuscar /> Buscar</>}
             </button>
           </div>
         </div>
@@ -735,7 +817,10 @@ export default function EntregaModule() {
                 
                 <div style={{ backgroundColor: '#ffffff', padding: '15px', borderRadius: '6px', border: '1px solid #e5e7eb' }}>
                   <p style={{ margin: '0 0 5px 0', color: '#6b7280', fontSize: '12px', fontWeight: '600' }}>ESTADO</p>
-                  <p style={{ margin: '0', color: '#10b981', fontSize: '16px', fontWeight: 'bold' }}>🟢 {expediente.estado}</p>
+                  <p style={{ margin: '0', color: '#10b981', fontSize: '16px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10b981', display: 'inline-block' }} />
+                    {expediente.estado}
+                  </p>
                 </div>
                 
                 <div style={{ backgroundColor: '#ffffff', padding: '15px', borderRadius: '6px', border: '1px solid #e5e7eb' }}>
@@ -803,7 +888,9 @@ export default function EntregaModule() {
                       style={{ marginRight: '10px', width: '18px', height: '18px' }}
                     />
                     <div>
-                      <div style={{ fontWeight: '600', fontSize: '14px' }}>👤 Titular</div>
+                      <div style={{ fontWeight: '600', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <IconUsuario /> Titular
+                      </div>
                       <div style={{ fontSize: '12px', color: '#6b7280' }}>El solicitante recoge personalmente</div>
                     </div>
                   </label>
@@ -828,7 +915,9 @@ export default function EntregaModule() {
                       style={{ marginRight: '10px', width: '18px', height: '18px' }}
                     />
                     <div>
-                      <div style={{ fontWeight: '600', fontSize: '14px' }}>👥 Tercero Autorizado</div>
+                      <div style={{ fontWeight: '600', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <IconUsuarios /> Tercero Autorizado
+                      </div>
                       <div style={{ fontSize: '12px', color: '#6b7280' }}>Otra persona con autorización</div>
                     </div>
                   </label>
@@ -1014,42 +1103,49 @@ export default function EntregaModule() {
             }}>
               <button
                 onClick={reiniciar}
-                style={{ 
-                  padding: '14px 28px', 
-                  backgroundColor: '#6b7280', 
-                  color: '#ffffff', 
-                  border: 'none', 
-                  borderRadius: '6px', 
-                  cursor: 'pointer', 
+                style={{
+                  padding: '14px 28px',
+                  backgroundColor: '#6b7280',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '6px',
+                  cursor: 'pointer',
                   fontWeight: 'bold',
                   fontSize: '14px',
                   transition: 'background-color 0.3s',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px'
                 }}
-                onMouseOver={(e) => e.target.style.backgroundColor = '#4b5563'}
-                onMouseOut={(e) => e.target.style.backgroundColor = '#6b7280'}
+                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#4b5563'}
+                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#6b7280'}
               >
-                 Cancelar
+                <IconCancelar /> Cancelar
               </button>
+
               <button
                 onClick={registrarEntrega}
                 disabled={loading}
-                style={{ 
-                  padding: '14px 28px', 
-                  backgroundColor: loading ? '#9ca3af' : '#10b981', 
-                  color: '#ffffff', 
-                  border: 'none', 
-                  borderRadius: '6px', 
-                  cursor: loading ? 'not-allowed' : 'pointer', 
+                style={{
+                  padding: '14px 28px',
+                  backgroundColor: loading ? '#9ca3af' : '#10b981',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '6px',
+                  cursor: loading ? 'not-allowed' : 'pointer',
                   fontWeight: 'bold',
                   fontSize: '14px',
                   transition: 'background-color 0.3s',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px'
                 }}
-                onMouseOver={(e) => !loading && (e.target.style.backgroundColor = '#059669')}
-                onMouseOut={(e) => !loading && (e.target.style.backgroundColor = '#10b981')}
+                onMouseOver={(e) => !loading && (e.currentTarget.style.backgroundColor = '#059669')}
+                onMouseOut={(e) => !loading && (e.currentTarget.style.backgroundColor = '#10b981')}
               >
-                {loading ? '⏳ Procesando...' : ' REGISTRAR ENTREGA Y GENERAR CARGO'}
+                {loading ? '⏳ Procesando...' : <><IconRegistrar /> REGISTRAR ENTREGA Y GENERAR CARGO</>}
               </button>
             </div>
           </>
@@ -1065,7 +1161,9 @@ export default function EntregaModule() {
             borderRadius: '8px',
             border: '2px dashed #d1d5db'
           }}>
-            <div style={{ fontSize: '64px', marginBottom: '20px' }}>📦</div>
+            <div style={{ marginBottom: '20px', color: '#9ca3af', display: 'flex', justifyContent: 'center' }}>
+              <IconCaja size={64} />
+            </div>
             <h3 style={{ color: '#374151', marginBottom: '10px', fontSize: '18px' }}>
               Busque un expediente para comenzar
             </h3>
