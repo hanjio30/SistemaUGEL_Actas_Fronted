@@ -626,7 +626,7 @@ export default function EntregaModule() {
                 <div style={{ marginBottom: '8px' }}>
                   <div style={{ border: '2px dashed #6b7280', padding: '8px', display: 'inline-block', borderRadius: '4px' }}>
                     <p style={{ margin: '0', color: '#6b7280', fontSize: '10px', fontWeight: '600' }}>
-                                                           
+                        SELLO DE LA UGEL                                   
                     </p>
                   </div>
                 </div>
@@ -711,10 +711,10 @@ export default function EntregaModule() {
         
         {/* Header mejorado */}
         <div style={{ marginBottom: '30px', borderBottom: '3px solid #083f8f', paddingBottom: '15px', background: 'linear-gradient(135deg, #083f8f 0%, #0ea5d7 100%)', padding: '20px', borderRadius: '8px 8px 0 0', marginLeft: '-30px', marginRight: '-30px', marginTop: '-30px' }}>
-          <h2 style={{ color: '#ffffff', margin: '0 0 5px 0', fontSize: '28px', fontWeight: 'bold', textAlign: 'center' }}>
+          <h2 style={{ color: '#ffffff', margin: '0 0 5px 0', fontSize: '32px', fontWeight: 'bold', textAlign: 'center',textShadow: '2px 2px 4px rgba(0,0,0,0.2)' }}>
             Constancia de Recojo
           </h2>
-          <p style={{ color: '#e0f2fe', margin: '5px 0 0 0', fontSize: '14px', textAlign: 'center' }}>
+          <p style={{ color: '#e0f2fe', margin: '5px 0 0 0', fontSize: '15px', textAlign: 'center', opacity: 0.95 }}>
             Verificación de identidad y registro de conformidad del solicitante
           </p>
           

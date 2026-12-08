@@ -303,7 +303,7 @@ export default function AsuntosModule() {
               color: '#083f8f',
               margin: '0'
             }}>
-              CLASIFICACIÓN POR DOCUMENTOS
+              Clasificación por documentos
             </h1>
           </div>
           <p style={{
