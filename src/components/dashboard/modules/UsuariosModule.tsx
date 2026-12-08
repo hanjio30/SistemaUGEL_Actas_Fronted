@@ -523,7 +523,7 @@ export default function UsuariosModule() {
         <div style={{ flex: '1', minWidth: '250px' }}>
           <input
             type="text"
-            placeholder="🔍 Buscar por nombre, usuario, DNI o correo..."
+            placeholder=" Buscar por nombre, usuario, DNI o correo..."
             value={buscar}
             onInput={(e) => setBuscar(e.target.value)}
             style={{

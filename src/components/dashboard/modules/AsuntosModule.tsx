@@ -304,7 +304,7 @@ export default function AsuntosModule() {
               color: '#083f8f',
               margin: '0'
             }}>
-              GESTIÓN DE ASUNTOS
+              CLASIFICACIÓN POR DOCUMENTOS
             </h1>
           </div>
           <p style={{
@@ -312,7 +312,7 @@ export default function AsuntosModule() {
             margin: '0',
             fontSize: '15px'
           }}>
-            Administra los tipos de asuntos disponibles para cada tipo de documento
+            Asigna y organiza los tipos de asuntos por cada categoría documental.
           </p>
         </div>
 
@@ -541,7 +541,7 @@ export default function AsuntosModule() {
                   transition: 'all 0.2s'
                 }}
               >
-                📊 Todos ({estadisticas.total})
+                Todos ({estadisticas.total})
               </button>
               <button
                 onClick={() => setFiltroEstado('activos')}
@@ -573,7 +573,7 @@ export default function AsuntosModule() {
                   transition: 'all 0.2s'
                 }}
               >
-                ❌ Inactivos ({estadisticas.inactivos})
+                Inactivos ({estadisticas.inactivos})
               </button>
             </div>
 
@@ -873,7 +873,6 @@ export default function AsuntosModule() {
                 gap: '12px',
                 marginBottom: '24px'
               }}>
-                <span style={{ fontSize: '24px' }}>➕</span>
                 <h2 style={{
                   fontSize: '20px',
                   fontWeight: '700',
