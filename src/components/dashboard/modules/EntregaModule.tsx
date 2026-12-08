@@ -729,15 +729,41 @@ export default function EntregaModule() {
         </div>
 
         {/* Mensajes de error y éxito */}
-        {/* Error */}
-        <span style={{ color: '#dc2626', display: 'inline-flex' }}>
-          <IconErrorCirculo size={22} />
-        </span>
+       {error && (
+          <div style={{ 
+            padding: '15px', 
+            backgroundColor: '#fee2e2', 
+            border: '2px solid #dc2626', 
+            borderRadius: '6px', 
+            marginBottom: '20px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px'
+          }}>
+            <span style={{ color: '#dc2626', display: 'inline-flex' }}>
+            <IconErrorCirculo size={22} />
+          </span>
+            <p style={{ color: '#dc2626', margin: 0, fontWeight: '600', flex: 1 }}>{error}</p>
+          </div>
+        )}
 
-        {/* Éxito */}
-        <span style={{ color: '#10b981', display: 'inline-flex' }}>
-          <IconCheckCirculo size={22} />
-        </span>
+        {successMessage && (
+          <div style={{ 
+            padding: '15px', 
+            backgroundColor: '#d1fae5', 
+            border: '2px solid #10b981', 
+            borderRadius: '6px', 
+            marginBottom: '20px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px'
+          }}>
+            <span style={{ color: '#10b981', display: 'inline-flex' }}>
+              <IconCheckCirculo size={22} />
+            </span>
+            <p style={{ color: '#047857', margin: 0, fontWeight: '600', flex: 1 }}>{successMessage}</p>
+          </div>
+        )}
 
         {/* Búsqueda mejorada */}
         <div style={{ marginBottom: '30px', backgroundColor: '#f9fafb', padding: '20px', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
