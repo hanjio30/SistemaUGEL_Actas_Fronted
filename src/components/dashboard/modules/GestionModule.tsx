@@ -41,6 +41,21 @@ const IconImprimir = () => (
   </Icon>
 );
 
+const IconGuardar = () => (
+  <Icon>
+    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+    <polyline points="17 21 17 13 7 13 7 21" />
+    <polyline points="7 3 7 8 15 8" />
+  </Icon>
+);
+
+const IconCancelar = () => (
+  <Icon>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </Icon>
+);
+
 export default function GestionModule() {
   const [expedientes, setExpedientes] = useState([]);
   const [expedienteSeleccionado, setExpedienteSeleccionado] = useState(null);
@@ -697,7 +712,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                             color: limiteAlcanzado ? colores.error : colores.texto,
                             fontWeight: limiteAlcanzado ? '600' : '400'
                           }}>
-                            {dias}/10 {limiteAlcanzado && '⚠️'}
+                            {dias}/10 {limiteAlcanzado && ''}
                           </span>
                         </td>
                         <td style={{ padding: '16px', textAlign: 'center' }}>
@@ -969,7 +984,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                       fontWeight: '600'
                     }}>
                       {calcularDiasTranscurridos(expedienteSeleccionado.fecha_recepcion)} de 10 días
-                      {calcularDiasTranscurridos(expedienteSeleccionado.fecha_recepcion) >= 10 && ' ⚠️'}
+                      {calcularDiasTranscurridos(expedienteSeleccionado.fecha_recepcion) >= 10 && ''}
                     </span>
                   </div>
                 </div>
@@ -1020,8 +1035,8 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                               : estadoSolicitante === 'nuevo' ? colores.advertencia : colores.texto
                         }}>
                           {estadoSolicitante === 'buscando' && 'Buscando...'}
-                          {estadoSolicitante === 'encontrado' && '✔ Solicitante registrado: datos cargados automáticamente'}
-                          {estadoSolicitante === 'nuevo' && '➕ No está registrado: complete los datos para agregarlo como nuevo'}
+                          {estadoSolicitante === 'encontrado' && 'Solicitante registrado: datos cargados automáticamente'}
+                          {estadoSolicitante === 'nuevo' && 'No está registrado: complete los datos para agregarlo como nuevo'}
                         </span>
                       )}
 
@@ -1188,41 +1203,50 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
               {modoEdicion ? (
                 <>
                   <button
-                    onClick={editarExpediente}
-                    style={{
-                      padding: '12px 24px',
-                      backgroundColor: colores.exito,
-                      color: colores.blanco,
-                      border: 'none',
-                      borderRadius: '8px',
-                      cursor: 'pointer',
-                      fontSize: '14px',
-                      fontWeight: '500',
-                      transition: 'opacity 0.2s'
-                    }}
-                    onMouseOver={(e) => e.target.style.opacity = '0.8'}
-                    onMouseOut={(e) => e.target.style.opacity = '1'}
-                  >
-                    Guardar Cambios
-                  </button>
-                  <button
-                    onClick={cancelarEdicion}
-                    style={{
-                      padding: '12px 24px',
-                      backgroundColor: colores.blanco,
-                      color: colores.texto,
-                      border: `2px solid ${colores.fondo}`,
-                      borderRadius: '8px',
-                      cursor: 'pointer',
-                      fontSize: '14px',
-                      fontWeight: '500',
-                      transition: 'border-color 0.2s'
-                    }}
-                    onMouseOver={(e) => e.target.style.borderColor = colores.texto}
-                    onMouseOut={(e) => e.target.style.borderColor = colores.fondo}
-                  >
-                    Cancelar
-                  </button>
+                  onClick={editarExpediente}
+                  style={{
+                    padding: '12px 24px',
+                    backgroundColor: colores.exito,
+                    color: colores.blanco,
+                    border: 'none',
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    fontSize: '14px',
+                    fontWeight: '500',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    transition: 'opacity 0.2s'
+                  }}
+                  onMouseOver={(e) => e.currentTarget.style.opacity = '0.8'}
+                  onMouseOut={(e) => e.currentTarget.style.opacity = '1'}
+                >
+                  <IconGuardar /> Guardar Cambios
+                </button>
+
+                <button
+                  onClick={cancelarEdicion}
+                  style={{
+                    padding: '12px 24px',
+                    backgroundColor: colores.blanco,
+                    color: colores.texto,
+                    border: `2px solid ${colores.fondo}`,
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    fontSize: '14px',
+                    fontWeight: '500',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    transition: 'border-color 0.2s'
+                  }}
+                  onMouseOver={(e) => e.currentTarget.style.borderColor = colores.texto}
+                  onMouseOut={(e) => e.currentTarget.style.borderColor = colores.fondo}
+                >
+                  <IconCancelar /> Cancelar
+                </button>
                 </>
               ) : (
                 <>

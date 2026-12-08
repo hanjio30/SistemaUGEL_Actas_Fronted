@@ -230,7 +230,7 @@ export default function RecepcionModule() {
             setNombreIE(solicitante.nombre_solicitante || '');
           }
           setSolicitanteEncontrado(true);
-          setSuccess('✓ Solicitante encontrado');
+          setSuccess('Solicitante encontrado');
           setTimeout(() => setSuccess(''), 3000);
         } else {
           setError('Solicitante no encontrado. Use el botón "Nuevo" para registrarlo.');
@@ -314,7 +314,7 @@ export default function RecepcionModule() {
           setNombreIE(solicitante.nombre_solicitante);
         }
         setSolicitanteEncontrado(true);
-        setSuccess('✓ Solicitante registrado exitosamente');
+        setSuccess('Solicitante registrado exitosamente');
         setTimeout(() => setSuccess(''), 3000);
         setMostrarModalNuevo(false);
       } else {
