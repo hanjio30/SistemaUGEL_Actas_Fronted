@@ -5,6 +5,97 @@ const API_URL = 'https://sistemaugel-actas-backend.onrender.com/api';
 const PLAZO = 10; // días hábiles de atención
 const TTL_CACHE = 45_000; // ms: las consultas repetidas no vuelven al servidor
 const FILAS_PAG = 10;
+const Svg = ({ children, size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    {children}
+  </svg>
+);
+
+const ICONOS = {
+  periodo: (
+    <Svg>
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <line x1="16" y1="2" x2="16" y2="6" />
+      <line x1="8" y1="2" x2="8" y2="6" />
+      <line x1="3" y1="10" x2="21" y2="10" />
+    </Svg>
+  ),
+  estados: (
+    <Svg>
+      <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+      <path d="M22 12A10 10 0 0 0 12 2v10z" />
+    </Svg>
+  ),
+  colaborador: (
+    <Svg>
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </Svg>
+  ),
+  asunto: (
+    <Svg>
+      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+      <line x1="7" y1="7" x2="7.01" y2="7" />
+    </Svg>
+  ),
+  tiempos: (
+    <Svg>
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </Svg>
+  ),
+  observados: (
+    <Svg>
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+      <line x1="12" y1="9" x2="12" y2="13" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
+    </Svg>
+  ),
+  entregas: (
+    <Svg>
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+      <line x1="12" y1="22.08" x2="12" y2="12" />
+    </Svg>
+  ),
+};
+
+const IconActualizar = () => (
+  <Svg size={16}>
+    <polyline points="23 4 23 10 17 10" />
+    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+  </Svg>
+);
+
+const IconDescargar = () => (
+  <Svg size={16}>
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="7 10 12 15 17 10" />
+    <line x1="12" y1="15" x2="12" y2="3" />
+  </Svg>
+);
+
+const IconLimpiar = () => (
+  <Svg size={16}>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </Svg>
+);
+
+const IconIzquierda = () => (
+  <Svg size={14}>
+    <polyline points="15 18 9 12 15 6" />
+  </Svg>
+);
+
+const IconDerecha = () => (
+  <Svg size={14}>
+    <polyline points="9 18 15 12 9 6" />
+  </Svg>
+);
 
 const COLOR_ESTADO = {
   'RECEPCIONADO': '#6366f1',
@@ -17,13 +108,13 @@ const ESTADOS = Object.keys(COLOR_ESTADO);
 const PALETA = ['#083f8f', '#0ea5d7', '#10b981', '#f59e0b', '#e11d48', '#6366f1', '#ec4899', '#14b8a6'];
 
 const REPORTES = [
-  { id: 'expedientes-periodo', icono: '▦', forma: 'sq', titulo: 'Expedientes por período', desc: 'Volumen recibido, atendido y plazos', color: '#083f8f', fechas: true, excel: 'expedientes' },
-  { id: 'estados-actuales', icono: '◔', forma: 'ci', titulo: 'Estados actuales', desc: 'Dónde está cada expediente hoy', color: '#0ea5d7' },
-  { id: 'por-colaborador', icono: '◉', forma: 'ci', titulo: 'Por colaborador', desc: 'Atenciones realizadas por persona', color: '#10b981', fechas: true, excel: 'colaboradores' },
-  { id: 'por-asunto', icono: '◆', forma: 'di', titulo: 'Por asunto', desc: 'Qué trámites se piden y cómo avanzan', color: '#ec4899', fechas: true, excel: 'asuntos' },
-  { id: 'tiempos-atencion', icono: '◷', forma: 'ci', titulo: 'Tiempos de atención', desc: 'Cumplimiento del plazo por asunto', color: '#6366f1', fechas: true, excel: 'tiempos' },
-  { id: 'expedientes-observados', icono: '▲', forma: 'tr', titulo: 'Observados', desc: 'Expedientes detenidos por observación', color: '#e11d48', excel: 'observados' },
-  { id: 'entregas', icono: '✔', forma: 'sq', titulo: 'Entregas', desc: 'Documentos entregados y a quién', color: '#f59e0b', fechas: true, excel: 'entregas' },
+  { id: 'expedientes-periodo', icono: 'periodo', titulo: 'Expedientes por período', desc: 'Volumen recibido, atendido y plazos', color: '#083f8f', fechas: true, excel: 'expedientes' },
+  { id: 'estados-actuales', icono: 'estados', titulo: 'Estados actuales', desc: 'Dónde está cada expediente hoy', color: '#0ea5d7' },
+  { id: 'por-colaborador', icono: 'colaborador', titulo: 'Por colaborador', desc: 'Atenciones realizadas por persona', color: '#10b981', fechas: true, excel: 'colaboradores' },
+  { id: 'por-asunto', icono: 'asunto', titulo: 'Por asunto', desc: 'Qué trámites se piden y cómo avanzan', color: '#ec4899', fechas: true, excel: 'asuntos' },
+  { id: 'tiempos-atencion', icono: 'tiempos', titulo: 'Tiempos de atención', desc: 'Cumplimiento del plazo por asunto', color: '#6366f1', fechas: true, excel: 'tiempos' },
+  { id: 'expedientes-observados', icono: 'observados', titulo: 'Observados', desc: 'Expedientes detenidos por observación', color: '#e11d48', excel: 'observados' },
+  { id: 'entregas', icono: 'entregas', titulo: 'Entregas', desc: 'Documentos entregados y a quién', color: '#f59e0b', fechas: true, excel: 'entregas' },
 ];
 
 const aISO = (d) =>
@@ -82,10 +173,7 @@ const CSS = `
 .rp-rail button:hover{transform:translateX(3px);box-shadow:0 6px 16px -8px rgba(18,32,59,.35)}
 .rp-rail button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .rp-rail button[aria-pressed=true]{border-color:var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,#fff),#fff);box-shadow:0 8px 20px -10px var(--c)}
-.rp-ico{flex:none;width:40px;height:40px;display:grid;place-items:center;color:#fff;font-size:18px;background:var(--c)}
-.rp-ico.sq{border-radius:10px}.rp-ico.ci{border-radius:50%}
-.rp-ico.di{border-radius:8px;transform:rotate(45deg)}.rp-ico.di>i{transform:rotate(-45deg);font-style:normal}
-.rp-ico.tr{border-radius:10px 10px 22px 22px}
+.rp-ico{flex:none;width:42px;height:42px;display:grid;place-items:center;color:#fff;background:var(--c);border-radius:12px}
 .rp-rail b{display:block;font-size:14.5px;font-weight:700}
 .rp-rail span.d{display:block;font-size:12px;color:var(--mute);margin-top:2px;line-height:1.3}
 .rp-main{min-width:0}
@@ -102,7 +190,7 @@ const CSS = `
 .rp-chk input{min-width:0!important;width:16px;height:16px;accent-color:var(--brand)}
 .rp-sp{flex:1}
 .rp-acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);align-items:center}
-.rp-btn{padding:10px 18px;border:0;border-radius:999px;font:inherit;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--brand),#1565c0);cursor:pointer;
+.rp-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:0;border-radius:999px;font:inherit;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--brand),#1565c0);cursor:pointer;
   box-shadow:0 6px 14px -6px var(--brand);transition:transform .12s}
 .rp-btn:hover:not(:disabled){transform:translateY(-1px)}
 .rp-btn.alt{background:#fff;color:var(--brand);border:1.5px solid var(--brand);box-shadow:none}
@@ -168,7 +256,7 @@ const CSS = `
 .rp-note{padding:14px 20px;background:#fff6e0;border-top:1px solid #f0dca6;font-size:14px}
 .rp-pag{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);background:#fafcff}
 .rp-pag div{display:flex;gap:6px}
-.rp-pag button{padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-size:13px}
+.rp-pag button{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-size:13px}
 .rp-pag button:disabled{opacity:.4;cursor:default}
 .rp-spin{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:rpspin .7s linear infinite;vertical-align:-2px;margin-right:8px}
 .rp-skel{height:90px;border-radius:16px;margin-bottom:18px;background:linear-gradient(90deg,#e3e8f0 25%,#f1f4f9 50%,#e3e8f0 75%);background-size:200% 100%;animation:rpsk 1.2s infinite}
@@ -334,8 +422,8 @@ function Tabla({ cols, filas, vacio = 'Sin registros para mostrar.', pag = FILAS
         <div class="rp-pag">
           <span>{ini + 1}–{Math.min(ini + pag, filas.length)} de {filas.length}</span>
           <div>
-            <button disabled={p === 0} onClick={() => setP(p - 1)}>← Anterior</button>
-            <button disabled={p >= paginas - 1} onClick={() => setP(p + 1)}>Siguiente →</button>
+            <button disabled={p === 0} onClick={() => setP(p - 1)}><IconIzquierda /> Anterior</button>
+            <button disabled={p >= paginas - 1} onClick={() => setP(p + 1)}>Siguiente <IconDerecha /></button>
           </div>
         </div>
       )}
@@ -816,7 +904,7 @@ export default function ReportesModule({ usuario }) {
         <nav class="rp-rail" aria-label="Tipos de reporte">
           {REPORTES.map((r) => (
             <button key={r.id} style={{ '--c': r.color }} aria-pressed={tipo === r.id} onClick={() => elegir(r.id)}>
-              <div class={`rp-ico ${r.forma}`}><i style={{ fontStyle: 'normal' }}>{r.icono}</i></div>
+              <div class="rp-ico">{ICONOS[r.icono]}</div>
               <div><b>{r.titulo}</b><span class="d">{r.desc}</span></div>
             </button>
           ))}
@@ -914,15 +1002,23 @@ export default function ReportesModule({ usuario }) {
                   <button class="rp-btn" onClick={() => generar()} disabled={loading}>
                     {loading && <span class="rp-spin" />}{loading ? 'Generando…' : 'Generar reporte'}
                   </button>
-                  <button class="rp-btn ghost" onClick={() => generar()} disabled={loading} title="Vuelve a consultar el servidor">↻ Actualizar</button>
-                  <button class="rp-btn ghost" onClick={limpiar}>Limpiar filtros</button>
+                  <button class="rp-btn ghost" onClick={() => generar()} disabled={loading} title="Vuelve a consultar el servidor">
+                    <IconActualizar /> Actualizar
+                  </button>
+                  <button class="rp-btn ghost" onClick={limpiar}>
+                    <IconLimpiar /> Limpiar filtros
+                  </button>
                   <div class="rp-sp" />
-                  
+
                   {datos && rep.excel && (
-                    <button class="rp-btn xl" onClick={exportarExcel} disabled={!!exportando}>{exportando === 'xlsx' ? 'Exportando…' : '⬇ Excel'}</button>
+                    <button class="rp-btn xl" onClick={exportarExcel} disabled={!!exportando}>
+                      {exportando === 'xlsx' ? 'Exportando…' : <><IconDescargar /> Excel</>}
+                    </button>
                   )}
                   {datos && (
-                    <button class="rp-btn pdf" onClick={exportarPDF} disabled={!!exportando}>{exportando === 'pdf' ? 'Exportando…' : '⬇ PDF'}</button>
+                    <button class="rp-btn pdf" onClick={exportarPDF} disabled={!!exportando}>
+                      {exportando === 'pdf' ? 'Exportando…' : <><IconDescargar /> PDF</>}
+                    </button>
                   )}
                 </div>
               </div>
