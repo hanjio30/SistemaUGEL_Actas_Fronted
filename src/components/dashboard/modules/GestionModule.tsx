@@ -820,7 +820,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
               </div>
             )}
           </div>
-      
+      </>
       ) : (
         // VISTA DETALLE DEL EXPEDIENTE
         <>
