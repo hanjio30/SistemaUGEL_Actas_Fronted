@@ -38,6 +38,41 @@ const IconEliminar = () => (
   </Icon>
 );
 
+const IconMas = () => (
+  <Icon>
+    <line x1="12" y1="5" x2="12" y2="19" />
+    <line x1="5" y1="12" x2="19" y2="12" />
+  </Icon>
+);
+
+const IconCancelar = () => (
+  <Icon>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </Icon>
+);
+
+const IconGuardar = () => (
+  <Icon>
+    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+    <polyline points="17 21 17 13 7 13 7 21" />
+    <polyline points="7 3 7 8 15 8" />
+  </Icon>
+);
+
+const IconCorreo = () => (
+  <Icon size={14}>
+    <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+    <polyline points="22 6 12 13 2 6" />
+  </Icon>
+);
+
+const IconTelefono = () => (
+  <Icon size={14}>
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+  </Icon>
+);
+
 export default function UsuariosModule() {
   const [usuarios, setUsuarios] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -395,10 +430,10 @@ export default function UsuariosModule() {
               gap: '8px',
               transition: 'all 0.2s'
             }}
-            onMouseOver={(e) => e.target.style.backgroundColor = '#0ea5d7'}
-            onMouseOut={(e) => e.target.style.backgroundColor = '#083f8f'}
+            onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#0ea5d7'}
+            onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#083f8f'}
           >
-            Nuevo Usuario
+            <IconMas /> Nuevo Usuario
           </button>
         </div>
 
@@ -713,11 +748,13 @@ export default function UsuariosModule() {
                         </div>
                       </td>
                       <td style={{ padding: '16px' }}>
-                        <div style={{ fontSize: '13px', color: '#374151' }}>
+                        <div style={{ fontSize: '13px', color: '#374151', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <span style={{ color: '#6b7280', display: 'inline-flex' }}><IconCorreo /></span>
                           {usuario.correo}
                         </div>
                         {usuario.telefono && (
-                          <div style={{ fontSize: '13px', color: '#6b7280', marginTop: '4px' }}>
+                          <div style={{ fontSize: '13px', color: '#6b7280', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <span style={{ display: 'inline-flex' }}><IconTelefono /></span>
                             {usuario.telefono}
                           </div>
                         )}
@@ -769,7 +806,7 @@ export default function UsuariosModule() {
                               transition: 'all 0.2s'
                             }}
                             onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#0891b2'}
-                            onMouseOut={(e) => e.currentTargett.style.backgroundColor = '#0ea5d7'}
+                            onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0ea5d7'}
                             title="Editar usuario"
                           >
                             <IconEditar />
@@ -1312,12 +1349,15 @@ export default function UsuariosModule() {
                   cursor: 'pointer',
                   fontWeight: '700',
                   fontSize: '14px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
                   transition: 'all 0.2s'
                 }}
-                onMouseOver={(e) => e.target.style.backgroundColor = '#4b5563'}
-                onMouseOut={(e) => e.target.style.backgroundColor = '#6b7280'}
+                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#4b5563'}
+                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#6b7280'}
               >
-                Cancelar
+                <IconCancelar /> Cancelar
               </button>
               <button
                 type="submit"
@@ -1336,10 +1376,10 @@ export default function UsuariosModule() {
                   gap: '8px',
                   transition: 'all 0.2s'
                 }}
-                onMouseOver={(e) => e.target.style.backgroundColor = '#059669'}
-                onMouseOut={(e) => e.target.style.backgroundColor = '#10b981'}
+                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#059669'}
+                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#10b981'}
               >
-                💾 {editingUser ? 'Actualizar' : 'Guardar'}
+                <IconGuardar /> {editingUser ? 'Actualizar' : 'Guardar'}
               </button>
             </div>
           </div>
