@@ -495,14 +495,26 @@ const expediente = await expedienteResponse.json();
 
   return (
     <div style={{ padding: '24px', backgroundColor: '#f8fafc', minHeight: '100vh', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }}>
-      {/* Header Mejorado */}
-      <div style={{ background: 'linear-gradient(135deg, #083f8f 0%, #0ea5d7 100%)', borderRadius: '12px', padding: '28px 32px', marginBottom: '24px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          <div>
-            <h1 style={{ fontSize: '26px', fontWeight: '700', color: '#ffffff', margin: '0', letterSpacing: '-0.5px' }}>
+      {/* Encabezado */}
+      <div style={{
+        background: 'linear-gradient(135deg, #083f8f 0%, #0ea5d7 100%)',
+        padding: '32px',
+        borderRadius: '12px',
+        marginBottom: '24px',
+        boxShadow: '0 10px 25px rgba(8, 63, 143, 0.3)',
+        color: 'white'
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={{ flex: 1 }}>
+            <h1 style={{
+              fontSize: '32px',
+              fontWeight: 'bold',
+              margin: '0 0 8px 0',
+              textShadow: '2px 2px 4px rgba(0,0,0,0.2)'
+            }}>
               NUEVO INGRESO DE EXPEDIENTE
             </h1>
-            <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.85)', margin: '4px 0 0 0', fontWeight: '400' }}>
+            <p style={{ fontSize: '15px', opacity: 0.95, margin: 0 }}>
               Solicitudes y oficios dirigidos a la UGEL Santa
             </p>
           </div>

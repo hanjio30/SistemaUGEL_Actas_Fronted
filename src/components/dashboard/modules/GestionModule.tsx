@@ -542,29 +542,33 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
       fontFamily: 'system-ui, -apple-system, sans-serif'
     }}>
       {!expedienteSeleccionado ? (
-        // VISTA PRINCIPAL - LISTA DE EXPEDIENTES
-        <div style={{ 
-          backgroundColor: colores.blanco, 
-          borderRadius: '12px',
-          boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
-          overflow: 'hidden'
-        }}>
-          {/* Header */}
-          <div style={{
-            background: 'linear-gradient(135deg, #083f8f 0%, #0ea5d7 100%)',
-            padding: '28px 32px'
+  // VISTA PRINCIPAL - LISTA DE EXPEDIENTES
+  <>
+    {/* Encabezado */}
+    <div style={{
+      background: 'linear-gradient(135deg, #083f8f 0%, #0ea5d7 100%)',
+      padding: '32px',
+      borderRadius: '12px',
+      marginBottom: '24px',
+      boxShadow: '0 10px 25px rgba(8, 63, 143, 0.3)',
+      color: 'white'
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div style={{ flex: 1 }}>
+          <h1 style={{
+            fontSize: '32px',
+            fontWeight: 'bold',
+            margin: '0 0 8px 0',
+            textShadow: '2px 2px 4px rgba(0,0,0,0.2)'
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-              <div>
-                <h1 style={{ fontSize: '26px', fontWeight: '700', color: '#ffffff', margin: '0', letterSpacing: '-0.5px' }}>
-                  EXPEDIENTES TOTALES
-                </h1>
-                <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.85)', margin: '4px 0 0 0', fontWeight: '400' }}>
-                  Seguimiento y gestión de los expedientes recepcionados en la UGEL Santa
-                </p>
-              </div>
-            </div>
-          </div>
+            EXPEDIENTES TOTALES
+          </h1>
+          <p style={{ fontSize: '15px', opacity: 0.95, margin: 0 }}>
+            Seguimiento y gestión de los expedientes recepcionados en la UGEL Santa
+          </p>
+        </div>
+      </div>
+    </div>
           {/* Barra de búsqueda y filtros */}
           <div style={{ padding: '24px', borderBottom: `1px solid ${colores.fondo}` }}>
             <div style={{ display: 'flex', gap: '12px', marginBottom: '16px', flexWrap: 'wrap' }}>
@@ -816,7 +820,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
               </div>
             )}
           </div>
-        </div>
+      
       ) : (
         // VISTA DETALLE DEL EXPEDIENTE
         <>
