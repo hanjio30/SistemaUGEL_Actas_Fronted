@@ -705,28 +705,62 @@ export default function EntregaModule() {
     );
   }
 
-  return (
-    <div style={{ padding: '20px', backgroundColor: '#f3f4f6', minHeight: '100vh' }}>
-      <div style={{ maxWidth: '1000px', margin: '0 auto', backgroundColor: '#ffffff', padding: '30px', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
-        
-        {/* Header mejorado */}
-        <div style={{ marginBottom: '30px', borderBottom: '3px solid #083f8f', paddingBottom: '15px', background: 'linear-gradient(135deg, #083f8f 0%, #0ea5d7 100%)', padding: '20px', borderRadius: '8px 8px 0 0', marginLeft: '-30px', marginRight: '-30px', marginTop: '-30px' }}>
-          <h2 style={{ color: '#ffffff', margin: '0 0 5px 0', fontSize: '32px', fontWeight: 'bold', textAlign: 'center',textShadow: '2px 2px 4px rgba(0,0,0,0.2)' }}>
-            Constancia de Recojo
-          </h2>
-          <p style={{ color: '#e0f2fe', margin: '5px 0 0 0', fontSize: '15px', textAlign: 'center', opacity: 0.95 }}>
-            Verificación de identidad y registro de conformidad del solicitante
-          </p>
-          
+    return (
+      <div style={{
+        minHeight: '100vh',
+        background: 'linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%)',
+        padding: '24px'
+      }}>
+        <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+
+        {/* Encabezado */}
+        <div style={{
+          background: 'linear-gradient(135deg, #083f8f 0%, #0ea5d7 100%)',
+          padding: '32px',
+          borderRadius: '12px',
+          marginBottom: '24px',
+          boxShadow: '0 10px 25px rgba(8, 63, 143, 0.3)',
+          color: 'white'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <div style={{ flex: 1 }}>
+              <h1 style={{
+                fontSize: '32px',
+                fontWeight: 'bold',
+                marginBottom: '8px',
+                textShadow: '2px 2px 4px rgba(0,0,0,0.2)'
+              }}>
+                Constancia de Recojo
+              </h1>
+              <p style={{ fontSize: '15px', opacity: 0.95 }}>
+                Verificación de identidad y registro de conformidad del solicitante
+              </p>
+            </div>
+          </div>
+
           {/* Usuario Actual */}
           {usuarioActual && (
-            <div style={{ marginTop: '12px', padding: '8px 12px', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: '6px', textAlign: 'center' }}>
-              <p style={{ fontSize: '14px', color: '#ffffff', margin: '0' }}>
+            <div style={{
+              marginTop: '16px',
+              padding: '8px 12px',
+              backgroundColor: 'rgba(255,255,255,0.2)',
+              borderRadius: '6px',
+              display: 'inline-block'
+            }}>
+              <p style={{ fontSize: '14px', color: '#ffffff', margin: 0 }}>
                 Usuario: <strong>{usuarioActual.usuario || usuarioActual.nombre}</strong>
               </p>
             </div>
           )}
         </div>
+
+        {/* Tarjeta blanca con el contenido */}
+        <div style={{
+          backgroundColor: '#ffffff',
+          padding: '30px',
+          borderRadius: '12px',
+          boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
+        }}></div>
 
         {/* Mensajes de error y éxito */}
        {error && (
