@@ -4,18 +4,18 @@ import DashboardController from '../components/dashboard/DashboardController';
 
 // Configuración de módulos
 const colaboradorModules = [
-  { id: 'recepcion', title: 'Recepción de Expedientes', image: '/recepcion.png', emoji: '📥' },
-  { id: 'gestion', title: 'Gestión y Seguimiento', image: '/gestion.png', emoji: '📊' },
-  { id: 'atencion', title: 'Atención de Expedientes', image: '/atencion.png', emoji: '📋' },
-  { id: 'observados', title: 'Expedientes Observados', image: '/expedientes.png', emoji: '⚠️' },
-  { id: 'entrega', title: 'Entrega y Registro de Cargos', image: '/entrega.png', emoji: '✅' },
-  { id: 'historial', title: 'Historial de Expedientes', image: '/historial.png', emoji: '📚' },
+  { id: 'recepcion', title: 'Recepción de Expedientes', image: '/recepcion.png', icon: 'recepcion' },
+  { id: 'gestion', title: 'Gestión y Seguimiento', image: '/gestion.png', icon: 'gestion' },
+  { id: 'atencion', title: 'Atención de Expedientes', image: '/atencion.png', icon: 'atencion' },
+  { id: 'observados', title: 'Expedientes Observados', image: '/expedientes.png', icon: 'observados' },
+  { id: 'entrega', title: 'Entrega y Registro de Cargos', image: '/entrega.png', icon: 'entrega' },
+  { id: 'historial', title: 'Historial de Expedientes', image: '/historial.png', icon: 'historial' },
 ];
 
 const adminModules = [
-  { id: 'usuarios', title: 'Gestión de Usuarios', image: '/usuario.png', emoji: '👥' },
-  { id: 'asuntos', title: 'Gestión de Asuntos', image: '/asuntos.png', emoji: '📑' },
-  { id: 'reportes', title: 'Reportes y Estadísticas', image: '/reporte.png', emoji: '📈' },
+  { id: 'usuarios', title: 'Gestión de Usuarios', image: '/usuario.png', icon: 'usuarios' },
+  { id: 'asuntos', title: 'Gestión de Asuntos', image: '/asuntos.png', icon: 'asuntos' },
+  { id: 'reportes', title: 'Reportes y Estadísticas', image: '/reporte.png', icon: 'reportes' },
 ];
 ---
 
@@ -317,6 +317,11 @@ const adminModules = [
     .nav-item.active .nav-emoji {
         background: linear-gradient(135deg, rgba(14, 165, 215, 0.4) 0%, rgba(12, 139, 184, 0.3) 100%);
         transform: scale(1.1);
+    }
+
+    .nav-emoji svg {
+    width: 22px;
+    height: 22px;
     }
 
     /* Sidebar Footer */
