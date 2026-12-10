@@ -411,7 +411,7 @@ export default function UsuariosModule() {
               Usuarios y accesos
             </h1>
             <p style={{ fontSize: '14px', color: '#6b7280', margin: '0' }}>
-              Gestiona las cuentas y los permisos del personal que utiliza el sistema de actas
+              Gestiona las cuentas y los permisos del personal que utiliza el sistema
             </p>
           </div>
           <button

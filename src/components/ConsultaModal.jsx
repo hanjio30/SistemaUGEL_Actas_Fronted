@@ -337,7 +337,7 @@ Mañana 9:00 A.M. - 1:00 P.M y de 2:00 P.M. a 4:30 P.M.</li>
                         </div>
 
                         <div className="print-footer-bottom">
-                            <p>© 2025 UGEL Santa - Unidad de Gestión Educativa Local Santa</p>
+                            <p>© 2026 UGEL Santa - Unidad de Gestión Educativa Local Santa</p>
                             <p>Este documento ha sido generado electrónicamente</p>
                         </div>
                     </div>

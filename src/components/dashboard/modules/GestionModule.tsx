@@ -564,7 +564,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
             EXPEDIENTES TOTALES
           </h1>
           <p style={{ fontSize: '15px', opacity: 0.95, margin: 0 }}>
-            Seguimiento y gestión de los expedientes recepcionados en la UGEL Santa
+            Seguimiento y gestión de los expedientes recepcionados en área de Actas y Certificaciones
           </p>
         </div>
       </div>

@@ -515,7 +515,7 @@ const expediente = await expedienteResponse.json();
               NUEVO INGRESO DE EXPEDIENTE
             </h1>
             <p style={{ fontSize: '15px', opacity: 0.95, margin: 0 }}>
-              Solicitudes y oficios dirigidos a la UGEL Santa
+              Solicitudes y oficios dirigidos al área de Actas y Certificaciones
             </p>
           </div>
         </div>
