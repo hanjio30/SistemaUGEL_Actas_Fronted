@@ -754,14 +754,6 @@ export default function EntregaModule() {
           )}
         </div>
 
-        {/* Tarjeta blanca con el contenido */}
-        <div style={{
-          backgroundColor: '#ffffff',
-          padding: '30px',
-          borderRadius: '12px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
-        }}></div>
-
         {/* Mensajes de error y éxito */}
        {error && (
           <div style={{ 
