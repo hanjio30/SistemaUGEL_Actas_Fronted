@@ -212,22 +212,24 @@ export default function ConsultaModal({ isOpen, onClose, expediente }) {
                         </div>
                     </div>
 
-                    {/* Progreso de Días */}
-                    <div className="progreso-section">
-                        <div className="progreso-header">
-                            <span className="progreso-label">Tiempo transcurrido</span>
-                            <span className="progreso-dias">{diasTranscurridos} / {diasLimite} días hábiles</span>
+                    {/* Progreso de Días*/}
+                    {expediente.estado !== 'ENTREGADO' && (
+                        <div className="progreso-section">
+                            <div className="progreso-header">
+                                <span className="progreso-label">Tiempo transcurrido</span>
+                                <span className="progreso-dias">{diasTranscurridos} / {diasLimite} días hábiles</span>
+                            </div>
+                            <div className="progreso-bar">
+                                <div 
+                                    className="progreso-fill"
+                                    style={{ 
+                                        width: `${porcentajeProgreso}%`,
+                                        backgroundColor: diasTranscurridos >= diasLimite ? '#dc2626' : diasTranscurridos >= 8 ? '#f59e0b' : '#10b981'
+                                    }}
+                                />
+                            </div>
                         </div>
-                        <div className="progreso-bar">
-                            <div 
-                                className="progreso-fill"
-                                style={{ 
-                                    width: `${porcentajeProgreso}%`,
-                                    backgroundColor: diasTranscurridos >= diasLimite ? '#dc2626' : diasTranscurridos >= 8 ? '#f59e0b' : '#10b981'
-                                }}
-                            />
-                        </div>
-                    </div>
+                    )}
 
                     {/* ============================================ */}
                     {/* OBSERVACIONES - VERSIÓN CORREGIDA */}
