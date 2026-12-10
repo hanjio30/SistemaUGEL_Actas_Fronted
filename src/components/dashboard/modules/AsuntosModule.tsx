@@ -23,6 +23,54 @@ const IconEliminar = () => (
     <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
   </Icon>
 );
+
+const IconMas = () => (
+  <Icon size={18}>
+    <line x1="12" y1="5" x2="12" y2="19" />
+    <line x1="5" y1="12" x2="19" y2="12" />
+  </Icon>
+);
+
+const IconCancelar = () => (
+  <Icon size={18}>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </Icon>
+);
+
+const IconGuardar = () => (
+  <Icon size={18}>
+    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+    <polyline points="17 21 17 13 7 13 7 21" />
+    <polyline points="7 3 7 8 15 8" />
+  </Icon>
+);
+
+const IconAdvertencia = ({ size = 18 }) => (
+  <Icon size={size}>
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </Icon>
+);
+
+const IconBandeja = ({ size = 48 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+    <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+  </svg>
+);
+
+const IconDocumento = () => (
+  <Icon size={20}>
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <polyline points="14 2 14 8 20 8" />
+    <line x1="16" y1="13" x2="8" y2="13" />
+    <line x1="16" y1="17" x2="8" y2="17" />
+  </Icon>
+);
+
 export default function AsuntosModule() {
   const [documentos, setDocumentos] = useState([]);
   const [asuntos, setAsuntos] = useState([]);
@@ -502,7 +550,7 @@ export default function AsuntosModule() {
             alignItems: 'center',
             gap: '12px'
           }}>
-            <span style={{ fontSize: '24px' }}>⚠️</span>
+            <span style={{ display: 'inline-flex' }}><IconAdvertencia size={24} /></span>
             <span>{error}</span>
           </div>
         )}
@@ -597,7 +645,7 @@ export default function AsuntosModule() {
                 transition: 'all 0.2s'
               }}
             >
-              Nuevo Asunto
+              <IconMas /> Nuevo Asunto
             </button>
           </div>
         )}
@@ -617,14 +665,11 @@ export default function AsuntosModule() {
               borderBottom: '2px solid #e5e7eb'
             }}>
               <h2 style={{
-                fontSize: '18px',
-                fontWeight: '700',
-                color: '#083f8f',
-                margin: '0',
-                textTransform: 'uppercase',
-                letterSpacing: '0.5px'
+                fontSize: '18px', fontWeight: '700', color: '#083f8f', margin: '0',
+                textTransform: 'uppercase', letterSpacing: '0.5px',
+                display: 'flex', alignItems: 'center', gap: '10px'
               }}>
-                📑 Asuntos de {documentoSeleccionado.nombre_tipo}
+                <IconDocumento /> Asuntos de {documentoSeleccionado.nombre_tipo}
               </h2>
               <p style={{
                 fontSize: '13px',
@@ -657,11 +702,8 @@ export default function AsuntosModule() {
                 color: '#6b7280',
                 fontSize: '15px'
               }}>
-                <div style={{
-                  fontSize: '48px',
-                  marginBottom: '16px'
-                }}>
-                  📭
+                <div style={{ marginBottom: '16px', color: '#9ca3af', display: 'flex', justifyContent: 'center' }}>
+                  <IconBandeja size={48} />
                 </div>
                 {filtroEstado === 'todos' 
                   ? 'No hay asuntos registrados para este tipo de documento'
@@ -1010,10 +1052,13 @@ export default function AsuntosModule() {
                       border: '2px solid #e5e7eb',
                       fontSize: '14px',
                       fontWeight: '600',
-                      cursor: loading ? 'not-allowed' : 'pointer'
+                      cursor: loading ? 'not-allowed' : 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px'
                     }}
                   >
-                    Cancelar
+                    <IconCancelar /> Cancelar
                   </button>
                   <button
                     type="submit"
@@ -1032,7 +1077,7 @@ export default function AsuntosModule() {
                       gap: '8px'
                     }}
                   >
-                    {loading ? 'Guardando...' : 'Guardar'}
+                    {loading ? 'Guardando...' : <><IconGuardar /> Guardar</>}
                   </button>
                 </div>
               </form>
@@ -1069,7 +1114,9 @@ export default function AsuntosModule() {
                 gap: '12px',
                 marginBottom: '16px'
               }}>
-                <span style={{ fontSize: '32px' }}>⚠️</span>
+                <span style={{ color: '#dc2626', display: 'inline-flex' }}>
+                  <IconAdvertencia size={32} />
+                </span>
                 <h2 style={{
                   fontSize: '20px',
                   fontWeight: '700',
@@ -1103,9 +1150,15 @@ export default function AsuntosModule() {
                 padding: '12px',
                 borderRadius: '6px',
                 marginBottom: '24px',
-                lineHeight: '1.5'
+                lineHeight: '1.5',
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '8px'
               }}>
-                ⚠️ Esta acción no se puede deshacer. Si hay expedientes que usan este asunto, la eliminación puede fallar.
+                <span style={{ display: 'inline-flex', flexShrink: 0, marginTop: '2px' }}>
+                  <IconAdvertencia size={16} />
+                </span>
+                <span>Esta acción no se puede deshacer. Si hay expedientes que usan este asunto, la eliminación puede fallar.</span>
               </p>
 
               <div style={{
@@ -1124,10 +1177,13 @@ export default function AsuntosModule() {
                     border: '2px solid #e5e7eb',
                     fontSize: '14px',
                     fontWeight: '600',
-                    cursor: loading ? 'not-allowed' : 'pointer'
+                    cursor: loading ? 'not-allowed' : 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px'
                   }}
                 >
-                  Cancelar
+                  <IconCancelar /> Cancelar
                 </button>
                 <button
                   onClick={eliminarAsunto}
@@ -1140,10 +1196,13 @@ export default function AsuntosModule() {
                     border: 'none',
                     fontSize: '14px',
                     fontWeight: '600',
-                    cursor: loading ? 'not-allowed' : 'pointer'
+                    cursor: loading ? 'not-allowed' : 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px'
                   }}
                 >
-                  {loading ? 'Eliminando...' : 'Eliminar'}
+                  {loading ? 'Eliminando...' : <><IconEliminar /> Eliminar</>}
                 </button>
               </div>
             </div>
