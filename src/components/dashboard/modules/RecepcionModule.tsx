@@ -1047,64 +1047,92 @@ const expediente = await expedienteResponse.json();
       )}
 
       {/* Cargo de Recepción para Imprimir */}
-{mostrarCargo && expedienteCreado && (
+{expedienteCreado && (
   <div className="print-only">
     <style>{`
       .print-only { display: none; }
 
       @media print {
-        @page { size: A4; margin: 15mm; }
+        @page { size: A4; margin: 0; }
+        html, body { height: auto !important; margin: 0 !important; padding: 0 !important; }
         body * { visibility: hidden; }
         .print-only, .print-only * { visibility: visible; }
         .print-only { display: block; position: absolute; top: 0; left: 0; width: 100%; }
         .cargo, .cargo * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       }
 
-      .cargo { font-family: Arial, Helvetica, sans-serif; color: #111; font-size: 13px; line-height: 1.4; }
-      .cargo-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #083f8f; padding-bottom: 12px; margin-bottom: 18px; }
-      .cargo-inst { font-size: 11px; letter-spacing: 1px; color: #444; text-transform: uppercase; }
-      .cargo-ugel { font-size: 20px; font-weight: 800; color: #083f8f; margin: 2px 0; }
+      .cargo {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 14mm 16mm;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #111;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      /* Membrete */
+      .cargo-header { display: flex; align-items: center; gap: 16px; border-bottom: 3px solid #083f8f; padding-bottom: 12px; margin-bottom: 20px; }
+      .cargo-logo { width: 68px; height: 68px; object-fit: contain; flex-shrink: 0; }
+      .cargo-header-texto { flex: 1; }
+      .cargo-inst { font-size: 10px; letter-spacing: 1.5px; color: #555; text-transform: uppercase; }
+      .cargo-ugel { font-size: 24px; font-weight: 800; color: #083f8f; margin: 2px 0; letter-spacing: 0.5px; }
       .cargo-area { font-size: 12px; color: #444; }
-      .cargo-fecha { text-align: right; font-size: 11px; color: #444; }
+      .cargo-fecha { text-align: right; font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 0.5px; }
+      .cargo-fecha strong { display: block; font-size: 12px; color: #111; text-transform: none; letter-spacing: 0; margin-top: 2px; }
 
-      .cargo-titulo { text-align: center; font-size: 17px; font-weight: 800; letter-spacing: 2px; margin: 0 0 16px 0; text-transform: uppercase; }
+      .cargo-titulo { text-align: center; font-size: 16px; font-weight: 800; letter-spacing: 2.5px; margin: 0 0 18px 0; text-transform: uppercase; color: #111; }
 
-      .cargo-nro { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; border: 1px solid #94a3b8; border-left: 6px solid #083f8f; padding: 12px 16px; margin-bottom: 18px; }
-      .cargo-nro small { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #555; }
-      .cargo-nro strong { font-size: 22px; color: #083f8f; }
+      /* Nº expediente */
+      .cargo-nro { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-left: 6px solid #083f8f; padding: 14px 18px; margin-bottom: 20px; }
+      .cargo-nro small { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #555; margin-bottom: 2px; }
+      .cargo-nro strong { font-size: 24px; color: #083f8f; }
+      .cargo-nro .der { text-align: right; }
+      .cargo-nro .der strong { font-size: 16px; color: #111; }
 
-      .cargo-sec { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #083f8f; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin: 18px 0 8px 0; }
+      /* Secciones */
+      .cargo-sec { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #083f8f; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin: 20px 0 8px 0; }
       .cargo-tabla { width: 100%; border-collapse: collapse; }
-      .cargo-tabla td { padding: 6px 8px; border: 1px solid #e2e8f0; vertical-align: top; }
-      .cargo-tabla td.k { width: 32%; background: #f8fafc; font-weight: 700; font-size: 12px; color: #333; }
+      .cargo-tabla td { padding: 8px 12px; border: 1px solid #e2e8f0; vertical-align: top; }
+      .cargo-tabla td.k { width: 30%; background: #f8fafc; font-weight: 700; font-size: 12px; color: #333; }
 
-      .cargo-codigo { text-align: center; margin: 22px 0; padding: 16px; border: 2px dashed #083f8f; }
-      .cargo-codigo small { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #555; margin-bottom: 6px; }
+      /* Código de seguimiento */
+      .cargo-codigo { text-align: center; margin: 24px 0; padding: 18px 12px; border: 2px dashed #083f8f; background: #f8fafc; }
+      .cargo-codigo small { display: block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #555; margin-bottom: 8px; }
       .cargo-codigo strong { font-family: 'Courier New', monospace; font-size: 26px; letter-spacing: 3px; color: #111; }
 
-      .cargo-limite { display: flex; justify-content: space-between; align-items: center; border: 2px solid #b91c1c; padding: 10px 16px; margin-bottom: 18px; }
-      .cargo-limite span { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #b91c1c; }
-      .cargo-limite strong { font-size: 18px; color: #b91c1c; }
+      /* Fecha límite */
+      .cargo-limite { display: flex; justify-content: space-between; align-items: center; border: 2px solid #b91c1c; background: #fef2f2; padding: 12px 18px; margin-bottom: 20px; }
+      .cargo-limite span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #b91c1c; }
+      .cargo-limite strong { font-size: 20px; color: #b91c1c; }
 
-      .cargo-firmas { display: flex; justify-content: space-around; gap: 40px; margin-top: 60px; }
+      /* Firmas */
+      .cargo-firmas { display: flex; gap: 48px; margin-top: 70px; padding: 0 10px; }
       .cargo-firma { flex: 1; text-align: center; }
-      .cargo-firma .linea { border-top: 1px solid #111; padding-top: 6px; font-size: 12px; }
+      .cargo-firma .linea { border-top: 1px solid #111; padding-top: 6px; font-size: 12px; font-weight: 600; }
       .cargo-firma small { color: #555; font-size: 11px; }
 
-      .cargo-footer { margin-top: 30px; padding-top: 10px; border-top: 1px solid #cbd5e1; text-align: center; font-size: 11px; color: #444; }
-      .cargo-footer b { color: #083f8f; }
+      /* Pie */
+      .cargo-footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #cbd5e1; text-align: center; font-size: 11px; color: #444; line-height: 1.6; }
+      .cargo-footer b { color: #083f8f; font-size: 12px; }
     `}</style>
 
     <div className="cargo">
-      {/* Membrete */}
+      {/* Membrete con logo */}
       <div className="cargo-header">
-        <div>
+        <img
+          src="/logo-ugel.png"
+          alt="Logo UGEL Santa"
+          className="cargo-logo"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+        />
+        <div className="cargo-header-texto">
           <div className="cargo-inst">Ministerio de Educación</div>
           <div className="cargo-ugel">UGEL SANTA</div>
           <div className="cargo-area">Área de Actas y Certificaciones</div>
         </div>
         <div className="cargo-fecha">
-          Emitido el<br />
+          Emitido el
           <strong>{new Date().toLocaleString('es-PE')}</strong>
         </div>
       </div>
@@ -1117,11 +1145,9 @@ const expediente = await expedienteResponse.json();
           <small>N° de Expediente</small>
           <strong>{expedienteCreado.num_expediente}</strong>
         </div>
-        <div style={{ textAlign: 'right' }}>
+        <div className="der">
           <small>Fecha de recepción</small>
-          <strong style={{ fontSize: '16px', color: '#111' }}>
-            {fechaRecepcion.split('-').reverse().join('/')}
-          </strong>
+          <strong>{fechaRecepcion.split('-').reverse().join('/')}</strong>
         </div>
       </div>
 
@@ -1192,6 +1218,7 @@ const expediente = await expedienteResponse.json();
     </div>
   </div>
 )}
+
     </div>
   );
 }
