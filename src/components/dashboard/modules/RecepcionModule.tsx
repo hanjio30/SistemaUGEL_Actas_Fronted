@@ -1047,77 +1047,151 @@ const expediente = await expedienteResponse.json();
       )}
 
       {/* Cargo de Recepción para Imprimir */}
-      {mostrarCargo && expedienteCreado && (
-        <div style={{ display: 'none' }} className="print-only">
-          <style>{`
-            @media print {
-              .print-only { display: block !important; }
-              body * { visibility: hidden; }
-              .print-only, .print-only * { visibility: visible; }
-              .print-only { position: absolute; top: 0; left: 0; width: 100%; }
-            }
-          `}</style>
-          <div style={{ padding: '40px', fontFamily: 'monospace' }}>
-            <div style={{ border: '3px double #083f8f', padding: '30px', textAlign: 'center' }}>
-              <h1 style={{ fontSize: '18px', fontWeight: 'bold', margin: '0 0 5px 0' }}>
-                UGEL SANTA - ÁREA DE ACTAS Y CERTIFICADOS
-              </h1>
-              <h2 style={{ fontSize: '16px', fontWeight: 'bold', margin: '0 0 20px 0' }}>
-                CARGO DE RECEPCIÓN DE EXPEDIENTE
-              </h2>
-              
-              <div style={{ borderTop: '1px solid #083f8f', paddingTop: '20px', textAlign: 'left' }}>
-                <p style={{ margin: '10px 0' }}>
-                  <strong>Nº EXPEDIENTE:</strong> {expedienteCreado.num_expediente}
-                </p>
-                <p style={{ margin: '10px 0' }}>
-                  <strong>FECHA:</strong> {fechaRecepcion.split('-').reverse().join('/')}
-                </p>
-                
-                <div style={{ borderTop: '1px solid #6b7280', margin: '20px 0', paddingTop: '15px' }}>
-                  <p style={{ fontWeight: 'bold', marginBottom: '10px' }}>SOLICITANTE:</p>
-                  <p style={{ margin: '5px 0' }}>
-                    {expedienteCreado.solicitante.nombre_tipo === 'Natural' ? 'DNI' : 'Cód. Modular'}: {expedienteCreado.solicitante.dni || expedienteCreado.solicitante.codigo_modular}
-                  </p>
-                  <p style={{ margin: '5px 0' }}>
-                    Nombre: {expedienteCreado.solicitante.nombre_solicitante}
-                  </p>
-                </div>
-                
-                <div style={{ borderTop: '1px solid #6b7280', margin: '20px 0', paddingTop: '15px' }}>
-                  <p style={{ fontWeight: 'bold', marginBottom: '10px' }}>ASUNTO:</p>
-                  <p>{expedienteCreado.asunto_nombre}</p>
-                </div>
-                
-                <div style={{ borderTop: '1px solid #6b7280', margin: '20px 0', paddingTop: '15px', textAlign: 'center' }}>
-                  <p style={{ fontWeight: 'bold', marginBottom: '10px' }}>CÓDIGO DE SEGUIMIENTO:</p>
-                  <div style={{ border: '2px solid #083f8f', padding: '15px', display: 'inline-block', fontSize: '18px', fontWeight: 'bold' }}>
-                    {expedienteCreado.firma_ruta}
-                  </div>
-                </div>
-                
-                <div style={{ borderTop: '1px solid #6b7280', margin: '20px 0', paddingTop: '15px' }}>
-                  <p style={{ fontWeight: 'bold', color: '#dc2626' }}>
-                    FECHA LÍMITE DE ATENCIÓN: {expedienteCreado.fecha_limite}
-                  </p>
-                </div>
-                
-                <div style={{ borderTop: '1px solid #6b7280', margin: '20px 0', paddingTop: '15px', fontSize: '12px' }}>
-                  <p style={{ margin: '5px 0' }}>CONSULTE EL ESTADO DE SU EXPEDIENTE EN:</p>
-                  <p style={{ margin: '5px 0' }}>https://sistema-ugel-actas-fronted.vercel.app/consulta-publica</p>
-                  <p style={{ margin: '5px 0' }}>Ingresando su código de seguimiento</p>
-                </div>
-                
-                <div style={{ borderTop: '1px solid #6b7280', margin: '20px 0', paddingTop: '15px' }}>
-                  <p style={{ margin: '5px 0' }}>
-                    <strong>Recibido por:</strong> {expedienteCreado.receptor}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+{mostrarCargo && expedienteCreado && (
+  <div className="print-only">
+    <style>{`
+      .print-only { display: none; }
+
+      @media print {
+        @page { size: A4; margin: 15mm; }
+        body * { visibility: hidden; }
+        .print-only, .print-only * { visibility: visible; }
+        .print-only { display: block; position: absolute; top: 0; left: 0; width: 100%; }
+        .cargo, .cargo * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      }
+
+      .cargo { font-family: Arial, Helvetica, sans-serif; color: #111; font-size: 13px; line-height: 1.4; }
+      .cargo-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #083f8f; padding-bottom: 12px; margin-bottom: 18px; }
+      .cargo-inst { font-size: 11px; letter-spacing: 1px; color: #444; text-transform: uppercase; }
+      .cargo-ugel { font-size: 20px; font-weight: 800; color: #083f8f; margin: 2px 0; }
+      .cargo-area { font-size: 12px; color: #444; }
+      .cargo-fecha { text-align: right; font-size: 11px; color: #444; }
+
+      .cargo-titulo { text-align: center; font-size: 17px; font-weight: 800; letter-spacing: 2px; margin: 0 0 16px 0; text-transform: uppercase; }
+
+      .cargo-nro { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; border: 1px solid #94a3b8; border-left: 6px solid #083f8f; padding: 12px 16px; margin-bottom: 18px; }
+      .cargo-nro small { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #555; }
+      .cargo-nro strong { font-size: 22px; color: #083f8f; }
+
+      .cargo-sec { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #083f8f; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin: 18px 0 8px 0; }
+      .cargo-tabla { width: 100%; border-collapse: collapse; }
+      .cargo-tabla td { padding: 6px 8px; border: 1px solid #e2e8f0; vertical-align: top; }
+      .cargo-tabla td.k { width: 32%; background: #f8fafc; font-weight: 700; font-size: 12px; color: #333; }
+
+      .cargo-codigo { text-align: center; margin: 22px 0; padding: 16px; border: 2px dashed #083f8f; }
+      .cargo-codigo small { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #555; margin-bottom: 6px; }
+      .cargo-codigo strong { font-family: 'Courier New', monospace; font-size: 26px; letter-spacing: 3px; color: #111; }
+
+      .cargo-limite { display: flex; justify-content: space-between; align-items: center; border: 2px solid #b91c1c; padding: 10px 16px; margin-bottom: 18px; }
+      .cargo-limite span { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #b91c1c; }
+      .cargo-limite strong { font-size: 18px; color: #b91c1c; }
+
+      .cargo-firmas { display: flex; justify-content: space-around; gap: 40px; margin-top: 60px; }
+      .cargo-firma { flex: 1; text-align: center; }
+      .cargo-firma .linea { border-top: 1px solid #111; padding-top: 6px; font-size: 12px; }
+      .cargo-firma small { color: #555; font-size: 11px; }
+
+      .cargo-footer { margin-top: 30px; padding-top: 10px; border-top: 1px solid #cbd5e1; text-align: center; font-size: 11px; color: #444; }
+      .cargo-footer b { color: #083f8f; }
+    `}</style>
+
+    <div className="cargo">
+      {/* Membrete */}
+      <div className="cargo-header">
+        <div>
+          <div className="cargo-inst">Ministerio de Educación</div>
+          <div className="cargo-ugel">UGEL SANTA</div>
+          <div className="cargo-area">Área de Actas y Certificaciones</div>
         </div>
-      )}
+        <div className="cargo-fecha">
+          Emitido el<br />
+          <strong>{new Date().toLocaleString('es-PE')}</strong>
+        </div>
+      </div>
+
+      <h1 className="cargo-titulo">Cargo de Recepción de Expediente</h1>
+
+      {/* Nº de expediente */}
+      <div className="cargo-nro">
+        <div>
+          <small>N° de Expediente</small>
+          <strong>{expedienteCreado.num_expediente}</strong>
+        </div>
+        <div style={{ textAlign: 'right' }}>
+          <small>Fecha de recepción</small>
+          <strong style={{ fontSize: '16px', color: '#111' }}>
+            {fechaRecepcion.split('-').reverse().join('/')}
+          </strong>
+        </div>
+      </div>
+
+      {/* Solicitante */}
+      <div className="cargo-sec">Datos del solicitante</div>
+      <table className="cargo-tabla">
+        <tbody>
+          <tr>
+            <td className="k">
+              {expedienteCreado.solicitante.nombre_tipo === 'Natural' ? 'DNI' : 'Código Modular'}
+            </td>
+            <td>{expedienteCreado.solicitante.dni || expedienteCreado.solicitante.codigo_modular}</td>
+          </tr>
+          <tr>
+            <td className="k">
+              {expedienteCreado.solicitante.nombre_tipo === 'Natural' ? 'Nombre completo' : 'Institución educativa'}
+            </td>
+            <td>{expedienteCreado.solicitante.nombre_solicitante}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      {/* Documento */}
+      <div className="cargo-sec">Datos del documento</div>
+      <table className="cargo-tabla">
+        <tbody>
+          <tr>
+            <td className="k">Asunto</td>
+            <td>{expedienteCreado.asunto_nombre}</td>
+          </tr>
+          <tr>
+            <td className="k">Recibido por</td>
+            <td>{expedienteCreado.receptor}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      {/* Código de seguimiento */}
+      <div className="cargo-codigo">
+        <small>Código de seguimiento</small>
+        <strong>{expedienteCreado.firma_ruta}</strong>
+      </div>
+
+      {/* Fecha límite */}
+      <div className="cargo-limite">
+        <span>Fecha límite de atención</span>
+        <strong>{expedienteCreado.fecha_limite}</strong>
+      </div>
+
+      {/* Firmas */}
+      <div className="cargo-firmas">
+        <div className="cargo-firma">
+          <div className="linea">{expedienteCreado.receptor}</div>
+          <small>Receptor – UGEL Santa</small>
+        </div>
+        <div className="cargo-firma">
+          <div className="linea">{expedienteCreado.solicitante.nombre_solicitante}</div>
+          <small>Solicitante</small>
+        </div>
+      </div>
+
+      {/* Pie */}
+      <div className="cargo-footer">
+        Consulte el estado de su expediente en:<br />
+        <b>https://sistema-ugel-actas-fronted.vercel.app/consulta-publica</b><br />
+        ingresando su código de seguimiento.
+      </div>
+    </div>
+  </div>
+)}
     </div>
   );
 }
