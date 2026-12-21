@@ -2,7 +2,7 @@
 import { h } from 'preact';
 import { useState, useEffect } from 'preact/hooks';
 import { contarDiasHabiles } from '../utils/diasHabiles';
-import ComprobanteImpresion from './ComprobanteImpresion';
+import imprimirComprobante from './ComprobanteImpresion';
 
 export default function ConsultaModal({ isOpen, onClose, expediente }) {
     const [isVisible, setIsVisible] = useState(false);
@@ -72,7 +72,14 @@ export default function ConsultaModal({ isOpen, onClose, expediente }) {
     };
 
     const handlePrint = () => {
-        window.print();
+        imprimirComprobante({
+            expediente,
+            estado: estadoInfo,
+            fechaRecepcion: formatearFecha(expediente.fecha_recepcion),
+            fechaConsulta,
+            dias: diasTranscurridos,
+            diasLimite
+        });
     };
 
     const diasTranscurridos = calcularDiasTranscurridos(expediente.fecha_recepcion);
@@ -294,15 +301,6 @@ Mañana 9:00 A.M. - 1:00 P.M y de 2:00 P.M. a 4:30 P.M.</p>
                     <button className="btn-primary" onClick={onClose}>Cerrar</button>
                 </div>
             </div>
-
-            <ComprobanteImpresion
-                expediente={expediente}
-                estado={estadoInfo}
-                fechaRecepcion={formatearFecha(expediente.fecha_recepcion)}
-                fechaConsulta={fechaConsulta}
-                dias={diasTranscurridos}
-                diasLimite={diasLimite}
-            />
 
             <style>{`
                 /* ============================================ */

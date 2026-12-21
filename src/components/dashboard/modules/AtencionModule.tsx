@@ -173,6 +173,11 @@ export default function AtencionModule() {
       return;
     }
 
+    if (faltaObservacion) {
+      alert('Debe ingresar las observaciones para marcar el expediente como OBSERVADO');
+      return;
+    }
+
     // Verificar usuario
     const nombreUsuario = usuarioActual?.usuario || usuarioActual?.nombre;
     
@@ -236,6 +241,8 @@ export default function AtencionModule() {
       setGuardando(false);
     }
   };
+    const faltaObservacion =
+    estadoSeleccionado === 'OBSERVADO' && !observaciones.trim();
 
   const obtenerColorEstado = (estado) => {
     switch (estado) {
@@ -693,29 +700,43 @@ export default function AtencionModule() {
                 </div>
               </div>
 
-              {/* Observaciones */}
+                            {/* Observaciones */}
               <div style={{ marginBottom: '24px' }}>
                 <h3 style={{ fontSize: '16px', fontWeight: 'bold', color: '#083f8f', marginBottom: '8px' }}>
                   OBSERVACIONES:
+                  {estadoSeleccionado === 'OBSERVADO' && (
+                    <span style={{ color: '#dc2626' }}> * (obligatorio)</span>
+                  )}
                 </h3>
                 <textarea
                   value={observaciones}
-                  onChange={(e) => setObservaciones(e.target.value)}
-                  placeholder="Ingrese observaciones adicionales sobre la atención..."
+                  onInput={(e) => setObservaciones(e.target.value)}
+                  required={estadoSeleccionado === 'OBSERVADO'}
+                  placeholder={
+                    estadoSeleccionado === 'OBSERVADO'
+                      ? 'Indique qué debe corregirse o qué documentación falta...'
+                      : 'Ingrese observaciones adicionales sobre la atención...'
+                  }
                   style={{
                     width: '100%',
                     minHeight: '120px',
                     padding: '12px',
-                    border: '1px solid #d1d5db',
+                    border: `1px solid ${faltaObservacion ? '#dc2626' : '#d1d5db'}`,
                     borderRadius: '6px',
                     fontSize: '14px',
                     resize: 'vertical',
                     fontFamily: 'inherit'
                   }}
                 />
-                <p style={{ fontSize: '12px', color: '#6b7280', marginTop: '8px' }}>
-                  Estas observaciones se registrarán en el historial de atención
-                </p>
+                {faltaObservacion ? (
+                  <p style={{ fontSize: '12px', color: '#dc2626', marginTop: '8px' }}>
+                    Ingrese las observaciones para poder guardar
+                  </p>
+                ) : (
+                  <p style={{ fontSize: '12px', color: '#6b7280', marginTop: '8px' }}>
+                    Estas observaciones se registrarán en el historial de atención
+                  </p>
+                )}
               </div>
 
               {/* Info adicional */}

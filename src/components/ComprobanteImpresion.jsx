@@ -1,6 +1,5 @@
 // src/components/ComprobanteImpresion.jsx
-import { h } from 'preact';
-import { createPortal } from 'preact/compat';
+import { h, render } from 'preact';
 
 const HORARIO = 'Lunes a viernes, de 9:00 a.m. a 1:00 p.m. y de 2:00 p.m. a 4:30 p.m.';
 const DIRECCION = 'Av. Los Alcatraces s/n - Nuevo Chimbote - Áncash';
@@ -121,36 +120,41 @@ export function HojaComprobante({ expediente, estado, fechaRecepcion, fechaConsu
     );
 }
 
-export default function ComprobanteImpresion(props) {
-    return createPortal(<HojaComprobante {...props} />, document.body);
+// Imprime en un iframe oculto: los estilos de la aplicación no lo afectan.
+export default function imprimirComprobante(props) {
+    const marco = document.createElement('iframe');
+    marco.style.cssText = 'position:fixed;left:-10000px;top:0;width:210mm;height:297mm;border:0';
+    document.body.appendChild(marco);
+
+    const doc = marco.contentDocument;
+    doc.title = `Comprobante ${props.expediente.num_expediente || ''}`;
+    render(<HojaComprobante {...props} />, doc.body);
+
+    const imagenes = Array.from(doc.images).map(
+        (img) => img.complete ? Promise.resolve() : new Promise((ok) => { img.onload = img.onerror = ok; })
+    );
+
+    Promise.all(imagenes).then(() => {
+        const ventana = marco.contentWindow;
+        ventana.onafterprint = () => { render(null, doc.body); marco.remove(); };
+        ventana.focus();
+        ventana.print();
+    });
 }
 
 const estilos = `
-.cp-root { display: none; }
-
-@media print {
-    @page { size: A4 portrait; margin: 0; }
-
-    html, body {
-        margin: 0 !important;
-        padding: 0 !important;
-        height: auto !important;
-        overflow: visible !important;
-        background: #fff !important;
-    }
-    body > *:not(.cp-root) { display: none !important; }
-
+    @page { size: A4 portrait; margin: 10mm; }
+    html, body { margin: 0; padding: 0; background: #fff; }
     .cp-root {
-        display: block;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
     .cp-root * { box-sizing: border-box; margin: 0; padding: 0; }
 
     .cp-root .cp-hoja {
-        width: 210mm;
-        min-height: 296mm;
-        padding: 14mm 16mm 12mm;
+        width: 100%;
+        min-height: 255mm;
+        padding: 2mm 4mm;
         display: flex;
         flex-direction: column;
         font-family: Arial, Helvetica, sans-serif;
@@ -273,5 +277,4 @@ const estilos = `
         font-size: 7.5pt;
         color: #6b7280;
     }
-}
 `;
