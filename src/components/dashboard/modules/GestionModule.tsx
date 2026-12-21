@@ -203,7 +203,6 @@ const CargoRecepcion = ({
   );
 };
 
-const [fechaEspecifica, setFechaEspecifica] = useState('');
 
 export default function GestionModule() {
   const [expedientes, setExpedientes] = useState([]);
@@ -219,6 +218,7 @@ export default function GestionModule() {
   const [formData, setFormData] = useState({});
   const [documentos, setDocumentos] = useState([]);
   const [asuntos, setAsuntos] = useState([]);
+  const [fechaEspecifica, setFechaEspecifica] = useState('');
   const [estadoSolicitante, setEstadoSolicitante] = useState('idle'); 
 
   const API_BASE = 'https://sistemaugel-actas-backend.onrender.com/api';
