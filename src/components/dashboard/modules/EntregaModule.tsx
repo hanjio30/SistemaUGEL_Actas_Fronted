@@ -187,7 +187,15 @@ export default function EntregaModule() {
         clearMessages();
         return;
       }
-      
+      const sol = found.solicitante;
+      setDeliveryData({
+        dniRecoge: '',
+        tipoRecogida: !sol.dni && sol.codigo_modular ? 'tercero' : 'titular',
+        nombreAutorizado: '',
+        dniAutorizado: '',
+        documentoAutorizacion: null,
+        observaciones: ''
+      });
       setExpediente(found);
       setSuccessMessage('¡Expediente encontrado! Puede proceder con la entrega.');
       clearMessages();
@@ -227,6 +235,11 @@ export default function EntregaModule() {
       setDeliveryData({...deliveryData, documentoAutorizacion: file});
     }
   };
+  const dniRaw = String(expediente?.solicitante?.dni ?? '').trim();
+  const dniSolicitante = dniRaw ? dniRaw.padStart(8, '0') : ''; // por si la BD perdió un cero inicial
+  const tieneDni = /^\d{8}$/.test(dniSolicitante);
+  const codigoModular = expediente?.solicitante?.codigo_modular;
+  const esInstitucion = !tieneDni && !!codigoModular;
 
   const registrarEntrega = async () => {
     // Validaciones según tipo de recogida
@@ -239,6 +252,14 @@ export default function EntregaModule() {
 
       if (!validarDNI(deliveryData.dniRecoge)) {
         setError('El DNI debe tener exactamente 8 dígitos numéricos');
+        clearMessages();
+        return;
+      }
+
+      if (!tieneDni || deliveryData.dniRecoge !== dniSolicitante) {
+        setError(tieneDni
+          ? 'El DNI no coincide con el del solicitante. Si recoge otra persona, seleccione "Tercero Autorizado".'
+          : 'El solicitante no tiene un DNI válido registrado. Corrija su registro antes de entregar como titular.');
         clearMessages();
         return;
       }
@@ -550,23 +571,12 @@ export default function EntregaModule() {
                   Recibido Por
                 </h4>
                 <div style={{ paddingLeft: '8px' }}>
-                  <div style={{ marginBottom: '6px', fontSize: '11px' }}>
-                    <label style={{ display: 'inline-flex', alignItems: 'center', marginRight: '15px' }}>
-                      <span style={{ fontSize: '16px', marginRight: '4px' }}>
-                        {voucherData.tipoRecogida === 'titular' ? '☑' : '☐'}
-                      </span>
-                      <span style={{ fontWeight: voucherData.tipoRecogida === 'titular' ? 'bold' : 'normal' }}>
-                        Titular
-                      </span>
-                    </label>
-                    <label style={{ display: 'inline-flex', alignItems: 'center' }}>
-                      <span style={{ fontSize: '16px', marginRight: '4px' }}>
-                        {voucherData.tipoRecogida === 'tercero' ? '☑' : '☐'}
-                      </span>
-                      <span style={{ fontWeight: voucherData.tipoRecogida === 'tercero' ? 'bold' : 'normal' }}>
-                        Tercero Autorizado
-                      </span>
-                    </label>
+                  <div style={{ marginBottom: '6px', fontSize: '11px', fontWeight: 'bold' }}>
+                    ☑ {voucherData.tipoRecogida === 'titular'
+                      ? 'Titular'
+                      : !voucherData.solicitante.dni && voucherData.solicitante.codigo_modular
+                        ? 'Representante de la I.E.'
+                        : 'Tercero Autorizado'}
                   </div>
                   
                   {voucherData.tipoRecogida === 'tercero' && (
@@ -909,6 +919,12 @@ export default function EntregaModule() {
               </h3>
               
               {/* Tipo de recogida */}
+              {esInstitucion && (
+                <p style={{ backgroundColor: '#e0f2fe', padding: '12px', borderRadius: '6px', fontSize: '14px' }}>
+                  Institución educativa (código modular <strong>{codigoModular}</strong>). Registre al representante que recoge.
+                </p>
+              )}
+              {!esInstitucion && (
               <div style={{ marginBottom: '20px', backgroundColor: '#ffffff', padding: '15px', borderRadius: '6px' }}>
                 <label style={{ display: 'block', color: '#374151', fontWeight: 'bold', marginBottom: '12px', fontSize: '14px' }}>
                   ¿Quién recoge el documento?
@@ -975,33 +991,34 @@ export default function EntregaModule() {
                   </label>
                 </div>
               </div>
-
+            )}
               {/* DNI de quien recoge - SOLO PARA TITULAR */}
               {deliveryData.tipoRecogida === 'titular' && (
                 <div style={{ marginBottom: '20px', backgroundColor: '#ffffff', padding: '15px', borderRadius: '6px' }}>
-                  <label style={{ display: 'block', color: '#374151', fontWeight: 'bold', marginBottom: '8px', fontSize: '14px' }}>
+                  <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '8px', fontSize: '14px' }}>
                     DNI del titular que recoge: <span style={{ color: '#dc2626' }}>*</span>
                   </label>
                   <input
                     type="text"
                     value={deliveryData.dniRecoge}
-                    onInput={(e) => {
-                      const value = e.target.value.replace(/\D/g, '').slice(0, 8);
-                      setDeliveryData({...deliveryData, dniRecoge: value});
-                    }}
+                    onInput={(e) => setDeliveryData({
+                      ...deliveryData,
+                      dniRecoge: e.target.value.replace(/\D/g, '').slice(0, 8),
+                      identidadVerificada: false
+                    })}
                     maxLength={8}
                     placeholder="Ingrese 8 dígitos"
-                    style={{ 
-                      width: '100%', 
-                      padding: '12px', 
-                      border: '2px solid #d1d5db', 
-                      borderRadius: '6px',
-                      fontSize: '14px',
-                      transition: 'border-color 0.3s'
-                    }}
-                    onFocus={(e) => e.target.style.borderColor = '#083f8f'}
-                    onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
+                    style={{ width: '100%', padding: '12px', border: '2px solid #d1d5db', borderRadius: '6px', fontSize: '14px' }}
                   />
+
+                  {tieneDni && deliveryData.dniRecoge.length === 8 && (
+                    <p style={{ margin: '8px 0 0', fontWeight: '600', fontSize: '13px',
+                                color: deliveryData.dniRecoge === dniSolicitante ? '#047857' : '#dc2626' }}>
+                      {deliveryData.dniRecoge === dniSolicitante
+                        ? '✓ El DNI coincide con el del solicitante'
+                        : '✗ El DNI no coincide con el del solicitante'}
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -1015,7 +1032,7 @@ export default function EntregaModule() {
                   border: '2px solid #f59e0b'
                 }}>
                   <h4 style={{ color: '#92400e', marginBottom: '15px', fontSize: '16px', fontWeight: 'bold' }}>
-                    Datos del Tercero Autorizado
+                    {esInstitucion ? 'Datos del Representante de la I.E.' : 'Datos del Tercero Autorizado'}
                   </h4>
                   
                   <div style={{ marginBottom: '15px' }}>
