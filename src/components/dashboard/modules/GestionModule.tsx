@@ -701,7 +701,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                 <option value="Todos">Todos</option>
                 <option value="RECEPCIONADO">Recepcionado</option>
                 <option value="EN PROCESO">En Proceso</option>
-                <option value="LISTO PARA ENTREGAR">Listo para Entrega</option>
+                <option value="LISTO PARA ENTREGA">Listo para Entrega</option>
               </select>
               <select
                 value={filtroFecha}
