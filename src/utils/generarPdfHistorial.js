@@ -119,7 +119,7 @@ export async function generarPdfHistorial(expediente, historial) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.5);
   doc.setCharSpace(0.7);
-  doc.text('UGEL SANTA  ·  ÁREA DE ACTAS Y CERTIFICADOS', M, 8.2);
+  doc.text('UGEL SANTA  ·  ÁREA DE ACTAS Y CERTIFICACIONES', M, 8.2);
   doc.text('TRAZABILIDAD', W - M, 8.2, { align: 'right' });
   doc.setCharSpace(0);
 
