@@ -101,5 +101,7 @@ export const calcularFechaLimite = (fechaInicioStr, diasHabiles) => {
     if (esDiaHabil(fecha)) agregados++;
   }
 
-  return fecha.toLocaleDateString('es-PE');
+  const dd = String(fecha.getDate()).padStart(2, '0');
+  const mm = String(fecha.getMonth() + 1).padStart(2, '0');
+  return `${dd}/${mm}/${fecha.getFullYear()}`;
 };

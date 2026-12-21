@@ -1,7 +1,7 @@
 /** @jsxImportSource preact */
 import { useState, useEffect } from 'preact/hooks';
 
-import { contarDiasHabiles } from '../../../utils/diasHabiles';
+import { contarDiasHabiles, calcularFechaLimite } from '../../../utils/diasHabiles';
 const Icon = ({ children, size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -55,6 +55,155 @@ const IconCancelar = () => (
     <line x1="6" y1="6" x2="18" y2="18" />
   </Icon>
 );
+
+const CargoRecepcion = ({
+  numExpediente, fechaRecepcion, solicitante, asunto,
+  receptor, codigoSeguimiento, fechaLimite
+}) => {
+  const s = solicitante || {};
+  const esNatural = s.nombre_tipo === 'Natural';
+
+  return (
+    <div className="print-only">
+      <style>{`
+        .print-only { display: none; }
+
+        @media print {
+          @page { size: A4; margin: 0; }
+          html, body { height: auto !important; margin: 0 !important; padding: 0 !important; }
+          body * { visibility: hidden; }
+          .no-print { display: none !important; }
+          .print-only, .print-only * { visibility: visible; }
+          .print-only { display: block; position: absolute; top: 0; left: 0; width: 100%; }
+          .cargo, .cargo * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          .gestion-root { min-height: 0 !important; padding: 0 !important; }
+        }
+
+        .cargo { box-sizing: border-box; width: 100%; padding: 14mm 16mm; font-family: Arial, Helvetica, sans-serif; color: #111; font-size: 13px; line-height: 1.4; }
+        .cargo-header { display: flex; align-items: center; gap: 16px; border-bottom: 3px solid #083f8f; padding-bottom: 12px; margin-bottom: 20px; }
+        .cargo-logo { width: 68px; height: 68px; object-fit: contain; flex-shrink: 0; }
+        .cargo-header-texto { flex: 1; }
+        .cargo-inst { font-size: 10px; letter-spacing: 1.5px; color: #555; text-transform: uppercase; }
+        .cargo-ugel { font-size: 24px; font-weight: 800; color: #083f8f; margin: 2px 0; letter-spacing: 0.5px; }
+        .cargo-area { font-size: 12px; color: #444; }
+        .cargo-fecha { text-align: right; font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 0.5px; }
+        .cargo-fecha strong { display: block; font-size: 12px; color: #111; text-transform: none; letter-spacing: 0; margin-top: 2px; }
+        .cargo-titulo { text-align: center; font-size: 16px; font-weight: 800; letter-spacing: 2.5px; margin: 0 0 18px 0; text-transform: uppercase; color: #111; }
+        .cargo-nro { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-left: 6px solid #083f8f; padding: 14px 18px; margin-bottom: 20px; }
+        .cargo-nro small { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #555; margin-bottom: 2px; }
+        .cargo-nro strong { font-size: 24px; color: #083f8f; }
+        .cargo-nro .der { text-align: right; }
+        .cargo-nro .der strong { font-size: 16px; color: #111; }
+        .cargo-sec { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #083f8f; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin: 20px 0 8px 0; }
+        .cargo-tabla { width: 100%; border-collapse: collapse; }
+        .cargo-tabla td { padding: 8px 12px; border: 1px solid #e2e8f0; vertical-align: top; }
+        .cargo-tabla td.k { width: 30%; background: #f8fafc; font-weight: 700; font-size: 12px; color: #333; }
+        .cargo-codigo { text-align: center; margin: 24px 0; padding: 18px 12px; border: 2px dashed #083f8f; background: #f8fafc; }
+        .cargo-codigo small { display: block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #555; margin-bottom: 8px; }
+        .cargo-codigo strong { font-family: 'Courier New', monospace; font-size: 26px; letter-spacing: 3px; color: #111; }
+        .cargo-limite { display: flex; justify-content: space-between; align-items: center; border: 2px solid #b91c1c; background: #fef2f2; padding: 12px 18px; margin-bottom: 20px; }
+        .cargo-limite span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #b91c1c; }
+        .cargo-limite strong { font-size: 20px; color: #b91c1c; }
+        .cargo-firmas { display: flex; gap: 48px; margin-top: 70px; padding: 0 10px; }
+        .cargo-firma { flex: 1; text-align: center; }
+        .cargo-firma .linea { border-top: 1px solid #111; padding-top: 6px; font-size: 12px; font-weight: 600; min-height: 16px; }
+        .cargo-firma small { color: #555; font-size: 11px; }
+        .cargo-footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #cbd5e1; text-align: center; font-size: 11px; color: #444; line-height: 1.6; }
+        .cargo-footer b { color: #083f8f; font-size: 12px; }
+      `}</style>
+
+      <div className="cargo">
+        <div className="cargo-header">
+          <img
+            src="/logo.png"
+            alt="Logo UGEL Santa"
+            className="cargo-logo"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          />
+          <div className="cargo-header-texto">
+            <div className="cargo-inst">Ministerio de Educación</div>
+            <div className="cargo-ugel">UGEL SANTA</div>
+            <div className="cargo-area">Área de Actas y Certificaciones</div>
+          </div>
+          <div className="cargo-fecha">
+            Emitido el
+            <strong>{new Date().toLocaleString('es-PE')}</strong>
+          </div>
+        </div>
+
+        <h1 className="cargo-titulo">Cargo de Recepción de Expediente</h1>
+
+        <div className="cargo-nro">
+          <div>
+            <small>N° de Expediente</small>
+            <strong>{numExpediente}</strong>
+          </div>
+          <div className="der">
+            <small>Fecha de recepción</small>
+            <strong>{fechaRecepcion}</strong>
+          </div>
+        </div>
+
+        <div className="cargo-sec">Datos del solicitante</div>
+        <table className="cargo-tabla">
+          <tbody>
+            <tr>
+              <td className="k">{esNatural ? 'DNI' : 'Código Modular'}</td>
+              <td>{s.dni || s.codigo_modular || '-'}</td>
+            </tr>
+            <tr>
+              <td className="k">{esNatural ? 'Nombre completo' : 'Institución educativa'}</td>
+              <td>{s.nombre_solicitante || '-'}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div className="cargo-sec">Datos del documento</div>
+        <table className="cargo-tabla">
+          <tbody>
+            <tr>
+              <td className="k">Asunto</td>
+              <td>{asunto || '-'}</td>
+            </tr>
+            <tr>
+              <td className="k">Recibido por</td>
+              <td>{receptor || '-'}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div className="cargo-codigo">
+          <small>Código de seguimiento</small>
+          <strong>{codigoSeguimiento}</strong>
+        </div>
+
+        <div className="cargo-limite">
+          <span>Fecha límite de atención</span>
+          <strong>{fechaLimite}</strong>
+        </div>
+
+        <div className="cargo-firmas">
+          <div className="cargo-firma">
+            <div className="linea">{receptor || ''}</div>
+            <small>Receptor – UGEL Santa</small>
+          </div>
+          <div className="cargo-firma">
+            <div className="linea">{s.nombre_solicitante || ''}</div>
+            <small>Solicitante</small>
+          </div>
+        </div>
+
+        <div className="cargo-footer">
+          Consulte el estado de su expediente en:<br />
+          <b>https://sistema-ugel-actas-fronted.vercel.app/consulta-publica</b><br />
+          ingresando su código de seguimiento.
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const [fechaEspecifica, setFechaEspecifica] = useState('');
 
 export default function GestionModule() {
   const [expedientes, setExpedientes] = useState([]);
@@ -207,64 +356,6 @@ const tipoDocumentoNombre =
   docNombre(documentos.find((d) => String(docId(d)) === String(formData.documento_id)) || {}) ||
   '-';
 
-  const EstilosImpresion = () => (
-  <style>{`
-    @media print {
-      /* Ocultar elementos innecesarios */
-      body * {
-        visibility: hidden;
-      }
-      
-      #area-impresion, #area-impresion * {
-        visibility: visible;
-      }
-      
-      #area-impresion {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-      }
-      
-      /* Ocultar botones y elementos de navegación */
-      button {
-        display: none !important;
-      }
-      
-      /* Ajustar tamaños de página */
-      @page {
-        size: A4;
-        margin: 2cm;
-      }
-      
-      /* Evitar saltos de página no deseados */
-      h3, .seccion-impresion {
-        page-break-inside: avoid;
-        page-break-after: avoid;
-      }
-      
-      /* Ajustar colores para impresión */
-      * {
-        background-color: white !important;
-        color: black !important;
-        box-shadow: none !important;
-      }
-      
-      /* Bordes más sutiles para impresión */
-      .seccion-impresion {
-        border: 1px solid #ddd !important;
-        margin-bottom: 15px !important;
-        padding: 10px !important;
-      }
-      
-      h3 {
-        border-bottom: 2px solid #333 !important;
-        color: #333 !important;
-      }
-    }
-  `}</style>
-);
-
   const estadoConfig = {
   'RECEPCIONADO': { emoji: '⚪', color: '#9ca3af', bgColor: '#f3f4f6' },
   'EN PROCESO': { emoji: '🟡', color: '#f59e0b', bgColor: '#fef3c7' },
@@ -277,7 +368,7 @@ const tipoDocumentoNombre =
 
   useEffect(() => {
   setPaginaActual(1);
-  }, [busqueda, filtroEstado, filtroFecha, porPagina]);
+  }, [busqueda, filtroEstado, filtroFecha,fechaEspecifica, porPagina]);
 
   const cargarExpedientes = async () => {
     try {
@@ -322,7 +413,10 @@ const tipoDocumentoNombre =
       return fechaExp.getMonth() === hoy.getMonth() && 
              fechaExp.getFullYear() === hoy.getFullYear();
     }
-    
+    if (filtroFecha === 'Día específico') {
+      if (!fechaEspecifica) return true;
+      return fechaStr === fechaEspecifica;
+    }
     return true;
   };
 
@@ -535,7 +629,7 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
   }
 
   return (
-    <div style={{ 
+    <div className="gestion-root" style={{ 
       padding: '24px', 
       backgroundColor: colores.fondo,
       minHeight: '100vh',
@@ -625,7 +719,25 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
                 <option value="Todos">Todas las fechas</option>
                 <option value="Esta semana">Esta semana</option>
                 <option value="Este mes">Este mes</option>
+                <option value="Día específico">Día específico</option>
               </select>
+
+              {filtroFecha === 'Día específico' && (
+                <input
+                  type="date"
+                  value={fechaEspecifica}
+                  onChange={(e) => setFechaEspecifica(e.target.value)}
+                  style={{
+                    padding: '12px 16px',
+                    border: `2px solid ${colores.fondo}`,
+                    borderRadius: '8px',
+                    fontSize: '14px',
+                    backgroundColor: colores.blanco,
+                    cursor: 'pointer',
+                    outline: 'none'
+                  }}
+                />
+              )}
             </div>
 
             {/* Leyenda */}
@@ -824,70 +936,15 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
       ) : (
         // VISTA DETALLE DEL EXPEDIENTE
         <>
-          {/* Estilos para impresión */}
-          <style>{`
-            @media print {
-              body * {
-                visibility: hidden;
-              }
-              
-              #area-impresion, #area-impresion * {
-                visibility: visible;
-              }
-              
-              #area-impresion {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-              }
-              
-              button {
-                display: none !important;
-              }
-              
-              .no-print {
-                display: none !important;
-              }
-              
-              @page {
-                size: A4;
-                margin: 2cm;
-              }
-              
-              h3 {
-                page-break-inside: avoid;
-                page-break-after: avoid;
-              }
-              
-              .seccion-impresion {
-                page-break-inside: avoid;
-                margin-bottom: 15px;
-                padding: 10px;
-                border: 1px solid #ddd;
-              }
-              
-              * {
-                background-color: white !important;
-                color: black !important;
-                box-shadow: none !important;
-              }
-              
-              h3 {
-                border-bottom: 2px solid #333 !important;
-                color: #333 !important;
-              }
-            }
-          `}</style>
 
-          <div style={{ 
+          <div className="no-print" style={{ 
             backgroundColor: colores.blanco, 
             borderRadius: '12px',
             boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
             overflow: 'hidden',
             maxWidth: '900px',
             margin: '0 auto'
-          }}>
+            }}>
             {/* Header del detalle - NO SE IMPRIME */}
             <div 
               className="no-print"
@@ -1320,6 +1377,19 @@ if (estadoSolicitante === 'nuevo' && !formData.nombre_solicitante.trim()) {
               )}
             </div>
           </div>
+          <CargoRecepcion
+            numExpediente={expedienteSeleccionado.num_expediente}
+            fechaRecepcion={formatearFecha(expedienteSeleccionado.fecha_recepcion)}
+            solicitante={expedienteSeleccionado.solicitante}
+            asunto={expedienteSeleccionado.asunto?.nombre_asunto}
+            receptor={expedienteSeleccionado.receptor}
+            codigoSeguimiento={expedienteSeleccionado.firma_ruta}
+            fechaLimite={
+              expedienteSeleccionado.fecha_recepcion
+                ? calcularFechaLimite(expedienteSeleccionado.fecha_recepcion, 10)
+                : '-'
+            }
+          />
         </>
       )}
     </div>

@@ -1121,7 +1121,7 @@ const expediente = await expedienteResponse.json();
       {/* Membrete con logo */}
       <div className="cargo-header">
         <img
-          src="/logo-ugel.png"
+          src="/logo.png"
           alt="Logo UGEL Santa"
           className="cargo-logo"
           onError={(e) => { e.currentTarget.style.display = 'none'; }}
