@@ -70,7 +70,7 @@ export default function CargoEntrega({ data, onImprimir, onNueva }) {
           <img src="/logo.png" alt="Logo UGEL" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
           <div className="entidad">
             Unidad de Gestión Educativa Local Santa
-            <small>Área de Actas y Certificados</small>
+            <small>Área de Actas y Certificaciones</small>
           </div>
           <div className="numero">Cargo N.º<b>{numero}</b></div>
         </header>
@@ -104,7 +104,7 @@ export default function CargoEntrega({ data, onImprimir, onNueva }) {
 
         <p className="declaracion">
           Declaro haber recibido el documento descrito en el presente cargo, en señal de lo cual
-          firmo y consigno mi huella digital.
+          firmo y consigno mi huella.
         </p>
 
         <div className="firmas">
@@ -113,7 +113,7 @@ export default function CargoEntrega({ data, onImprimir, onNueva }) {
             <div>{receptor}</div>
             <div>DNI: {data.dniRecibe}</div>
           </div>
-          <div className="huella">Huella digital</div>
+          <div className="huella">Huella</div>
           <div className="linea">
             <b>Entregado por</b>
             <div>{data.entregadoPor}</div>
@@ -122,7 +122,7 @@ export default function CargoEntrega({ data, onImprimir, onNueva }) {
         </div>
 
         <footer>
-          <span>UGEL Santa, Área de Actas y Certificados</span>
+          <span>UGEL Santa, Área de Actas y Certificaciones</span>
           <span>Expediente {data.expediente}, cargo {numero}</span>
         </footer>
       </article>
