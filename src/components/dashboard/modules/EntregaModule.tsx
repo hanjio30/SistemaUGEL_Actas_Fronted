@@ -449,7 +449,7 @@ export default function EntregaModule() {
       <>
         <style>{printStyles}</style>
         <div style={{ padding: '20px', backgroundColor: '#f3f4f6', minHeight: '100vh' }}>
-          <CargoEntrega data={voucherData} />
+          <CargoEntrega data={voucherData} onImprimir={imprimirVoucher} onNueva={reiniciar} />
         </div>
       </>
     );
